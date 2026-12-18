@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta_title_menu">Meni — Sport caffe</title>
+  <meta name="description" content="Meni i galerija hrane i pića u Sport caffe, Vrnjačka Banja." />
+  <link rel="icon" type="image/webp" href="assets/images/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:ital,wght@1,700&display=swap&subset=latin-ext"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand-group">
+        <a href="index.html" class="profile-avatar-slot" aria-label="Početna">
+          <img src="slike/logo.webp" alt="Sport caffe logo" />
+        </a>
+      </div>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" data-i18n="nav_home">Početna</a></li>
+            <li><a href="index.html#o-nama" data-i18n="nav_about">O nama</a></li>
+            <li><a href="meni.html" class="active" data-i18n="nav_menu">Meni</a></li>
+            <li><a href="index.html#galerija" data-i18n="nav_gallery">Galerija</a></li>
+            <li><a href="index.html#video" data-i18n="nav_video">Video</a></li>
+            <li><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" id="btnSr" aria-pressed="true">SR</button>
+          <button type="button" class="lang-btn" id="btnEn" aria-pressed="false">EN</button>
+        </div>
+        <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow" data-i18n="menu_eyebrow">GROWTH Paket • Stranica 2/3</span>
+        <h1 class="site-title" data-i18n="menu_title">Meni / Ponuda</h1>
+        <p data-i18n="menu_subtitle">Prvo zaviri u galeriju hrane i pića, a zatim pogledaj kategorije i cenovnik.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="menu-gallery-header">
+          <h2 class="section-title" data-i18n="menu_gallery_title">Galerija hrane i pića</h2>
+          <div class="menu-filters" role="tablist" aria-label="Filter galerije">
+            <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filter_all">Sve</button>
+            <button type="button" class="filter-btn" data-filter="food" data-i18n="filter_food">Hrana</button>
+            <button type="button" class="filter-btn" data-filter="drinks" data-i18n="filter_drinks">Piće</button>
+            <button type="button" class="filter-btn" data-filter="coffee" data-i18n="filter_coffee">Kafa</button>
+          </div>
+        </div>
+
+        <div class="food-gallery" id="foodGallery">
+          <button type="button" class="food-tile" data-cat="food" data-src="assets/images/meni-hrana-1.webp" data-caption="Matchday burger">
+            <img src="slike/slika1.webp" alt="Matchday burger" loading="eager" />
+            <span class="food-tile__label" data-i18n="dish_3">Matchday burger</span>
+          </button>
+          <button type="button" class="food-tile" data-cat="food" data-src="assets/images/meni-hrana-2.webp" data-caption="Glavna jela">
+            <img src="slike/slika2.webp" alt="Glavna jela" loading="lazy" />
+            <span class="food-tile__label" data-i18n="dish_4">Glavna jela</span>
+          </button>
+          <button type="button" class="food-tile" data-cat="food" data-src="assets/images/meni-hrana-3.webp" data-caption="Daske za društvo">
+            <img src="slike/slika3.webp" alt="Daske za društvo" loading="lazy" />
+            <span class="food-tile__label" data-i18n="dish_5">Daske za društvo</span>
+          </button>
+          <button type="button" class="food-tile" data-cat="food" data-src="assets/images/meni-desert-1.webp" data-caption="Deserti">
+            <img src="slike/slika4.webp" alt="Deserti" loading="lazy" />
+            <span class="food-tile__label" data-i18n="dish_8">Deserti</span>
+          </button>
+          <button type="button" class="food-tile" data-cat="coffee" data-src="assets/images/meni-kafa-1.webp" data-caption="Jutarnja kafa">
+            <img src="slike/slika5.webp" alt="Jutarnja kafa" loading="lazy" />
+            <span class="food-tile__label" data-i18n="dish_1">Jutarnja kafa</span>
+          </button>
+          <button type="button" class="food-tile" data-cat="coffee" data-src="assets/images/meni-kafa-2.webp" data-caption="Kapućino &amp; specijali">
+            <img src="slike/slika3.webp" alt="Kapućino &amp; specijali" loading="lazy" />
+            <span class="food-tile__label" data-i18n="dish_2">Kapućino &amp; specijali</span>
+          </button>
+          <button type="button" class="food-tile" data-cat="drinks" data-src="assets/images/meni-pice-1.webp" data-caption="Pivo &amp; craft">
+            <img src="slike/slika1.webp" alt="Pivo &amp; craft" loading="lazy" />
+            <span class="food-tile__label" data-i18n="dish_6">Pivo &amp; craft</span>
+          </button>
+          <button type="button" class="food-tile" data-cat="drinks" data-src="assets/images/meni-pice-2.webp" data-caption="Kokteli &amp; sokovi">
+            <img src="slike/slika2.webp" alt="Kokteli &amp; sokovi" loading="lazy" />
+            <span class="food-tile__label" data-i18n="dish_7">Kokteli &amp; sokovi</span>
+          </button>
+        </div>
+
+        <div class="menu-grid" style="margin-top: 2.5rem;">
+          <div class="card"><h3 data-i18n="cat_coffee">Kafa</h3><p>[PODATAK NEDOSTAJE – dodati kompletan meni]</p></div>
+          <div class="card"><h3 data-i18n="cat_drinks">Piće</h3><p>[PODATAK NEDOSTAJE – dodati kompletan meni]</p></div>
+          <div class="card"><h3 data-i18n="cat_food">Hrana</h3><p>[PODATAK NEDOSTAJE – dodati kompletan meni]</p></div>
+          <div class="card"><h3 data-i18n="cat_specials">Specijaliteti</h3><p>[PODATAK NEDOSTAJE – dodati kompletan meni]</p></div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="tbl_item">Stavka</th>
+              <th data-i18n="tbl_cat">Kategorija</th>
+              <th data-i18n="tbl_price">Cena</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>[PODATAK NEDOSTAJE – dodati kompletan meni]</td><td>Kafa</td><td>—</td></tr>
+            <tr><td>[PODATAK NEDOSTAJE – dodati kompletan meni]</td><td>Piće</td><td>—</td></tr>
+            <tr><td>[PODATAK NEDOSTAJE – dodati kompletan meni]</td><td>Hrana</td><td>—</td></tr>
+            <tr><td>[PODATAK NEDOSTAJE – dodati kompletan meni]</td><td>Specijaliteti</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="menuLightbox" hidden aria-modal="true" role="dialog">
+    <div class="lightbox__panel">
+      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Zatvori">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="brand-group">
+        <span class="profile-avatar-slot"><img src="slike/logo.webp" alt="Sport caffe logo" loading="lazy" /></span>
+        <div>
+          <p data-i18n="footer_desc">Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije</p>
+        </div>
+      </div>
+      <div>
+        <a href="https://www.instagram.com/sportcaffevb/" target="_blank" rel="noopener">Instagram</a> •
+        <a href="https://www.tiktok.com/@sportcaffevb" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

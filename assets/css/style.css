@@ -1,0 +1,811 @@
+/* assets/css/style.css */
+
+:root {
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --primary: #143326;
+  --primary-dark: #0C2118;
+  --accent: #C88A3B;
+  --brand-red: #B81D38;
+  --brand-ink: #111111;
+  --text: #1A1F1C;
+  --muted: #526058;
+  --border: rgba(20, 51, 38, 0.14);
+  --radius: 14px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Sportsko-kafićki logotip */
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-decoration: none;
+  user-select: none;
+  line-height: 1;
+  color: var(--brand-ink);
+}
+
+.brand-logo__main {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  color: var(--brand-ink);
+  transform: skewX(-10deg);
+  display: inline-block;
+}
+
+.brand-accent {
+  color: var(--brand-red);
+}
+
+.brand-logo__sub {
+  font-family: "Rubik", system-ui, sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  text-transform: lowercase;
+  font-size: 0.72rem;
+  line-height: 0.9;
+  color: var(--brand-ink);
+  margin-top: 0.08em;
+  padding-right: 0.06em;
+}
+
+.brand-logo__tag {
+  font-family: "Exo 2", system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 0.52rem;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  color: var(--brand-ink);
+  margin-top: 0.18em;
+}
+
+.brand-logo--light .brand-logo__main,
+.brand-logo--light .brand-logo__sub,
+.brand-logo--light .brand-logo__tag {
+  color: #FFFFFF;
+}
+
+.brand-logo--hero {
+  margin-bottom: 0.9rem;
+}
+
+.brand-logo--hero .brand-logo__main {
+  font-size: clamp(2.2rem, 4.6vw, 3.35rem);
+}
+
+.brand-logo--hero .brand-logo__sub {
+  font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+}
+
+.brand-logo--hero .brand-logo__tag {
+  font-size: clamp(0.72rem, 1.15vw, 0.86rem);
+  margin-top: 0.25em;
+}
+
+.brand-logo--footer {
+  margin-bottom: 0.25rem;
+}
+
+.hero-brand-lockup {
+  display: inline-block;
+  padding: 0.55rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+h1, h2, h3, .site-title, .section-title {
+  font-family: "Montserrat", "Oswald", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+}
+
+.section-title {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+}
+
+section {
+  padding: 4rem 0;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(20, 51, 38, 0.94);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 0.75rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.profile-avatar-slot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: block;
+}
+
+.profile-avatar-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+  white-space: nowrap;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent);
+  opacity: 1;
+  border-bottom-color: var(--accent);
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 2px;
+  background: rgba(12, 33, 24, 0.65);
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.24rem 0.52rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #121714;
+}
+
+.burger {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Hero & Page Banner */
+.hero,
+.page-banner {
+  color: #fff;
+  background: linear-gradient(130deg, var(--primary-dark), var(--primary));
+  padding: 3.5rem 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-collage {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 0.85rem;
+}
+
+.hero-collage-side {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: rgba(200, 138, 59, 0.2);
+  border: 1px solid var(--accent);
+  color: #F7D8A8;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.site-title {
+  font-size: clamp(1.7rem, 3.3vw, 2.55rem);
+  line-height: 1.12;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.3rem;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #121714;
+}
+
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.img-box {
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(200, 138, 59, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.hero-main-box {
+  min-height: 340px;
+}
+
+.about-box {
+  min-height: 240px;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Grids & Cards */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.about-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.values,
+.reviews-grid,
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.menu-grid,
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  margin-top: 1.2rem;
+}
+
+.card,
+.gallery-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card {
+  padding: 1.2rem;
+}
+
+.map-box {
+  margin-top: 1.2rem;
+}
+
+.stars {
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.gallery-item .img-box {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  min-height: 190px;
+}
+
+.gallery-caption {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.video-slot {
+  background: linear-gradient(160deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.video-poster-slot {
+  min-height: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.video-poster-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.2rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: var(--primary);
+  color: #fff;
+}
+
+.form-row {
+  display: grid;
+  gap: 0.8rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font: inherit;
+}
+
+footer {
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 2.2rem 0;
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Mobilni i tablet prikaz (hamburger meni) */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .two-col,
+  .menu-grid,
+  .gallery-grid,
+  .video-grid,
+  .reviews-grid,
+  .contact-grid,
+  .values,
+  .about-photos {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-collage {
+    grid-template-columns: 1fr;
+  }
+
+  .burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: var(--primary-dark);
+    padding: 0.85rem 4vw 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    font-size: 0.95rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 2.8rem 0;
+  }
+
+  .brand-logo__main {
+    font-size: 1.05rem;
+  }
+
+  .profile-avatar-slot {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cta-row .btn {
+    width: 100%;
+  }
+}
+
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-decoration: none;
+  user-select: none;
+  line-height: 1;
+  color: var(--brand-ink);
+}
+
+.brand-logo__main {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  color: var(--brand-ink);
+  transform: skewX(-10deg);
+  display: inline-block;
+}
+
+.brand-accent {
+  color: var(--brand-red);
+}
+
+.brand-logo__sub {
+  font-family: "Rubik", system-ui, sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  text-transform: lowercase;
+  font-size: 0.72rem;
+  line-height: 0.9;
+  color: var(--brand-ink);
+  margin-top: 0.08em;
+  padding-right: 0.06em;
+}
+
+.brand-logo--light .brand-logo__main,
+.brand-logo--light .brand-logo__sub {
+  color: #FFFFFF;
+}
+
+.brand-logo--hero .brand-logo__main {
+  font-size: clamp(2.2rem, 4.6vw, 3.35rem);
+}
+
+.brand-logo--hero .brand-logo__sub {
+  font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+}
+
+.menu-gallery-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.food-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.food-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--primary-dark);
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  text-align: left;
+}
+
+.food-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.food-tile:hover img {
+  transform: scale(1.05);
+}
+
+.food-tile__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.55rem 0.75rem;
+  background: linear-gradient(transparent, rgba(12, 33, 24, 0.88));
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.82);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__panel {
+  position: relative;
+  max-width: 780px;
+  width: 100%;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.lightbox__panel img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+.lightbox__panel p {
+  margin: 0.65rem 0 0;
+  font-weight: 600;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .food-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .food-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Poravnanje kontakt grida — forma ne prati punu visinu kolone sa slikama */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 1.2rem;
+}
+
+.contact-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.contact-photos .img-box {
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  max-height: 210px;
+}
+
+#inquiryForm.card.form-row {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+  max-width: 480px;
+  width: 100%;
+  justify-self: end;
+  padding: 1.5rem;
+  gap: 0.95rem;
+}
+
+#inquiryForm textarea {
+  min-height: 110px;
+  max-height: 200px;
+  resize: vertical;
+}
+
+@media (max-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #inquiryForm.card.form-row {
+    position: static;
+    max-width: none;
+    justify-self: stretch;
+  }
+}

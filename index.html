@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta_title_home">Sport Caffe &amp; Restaurant — Vrnjačka Banja</title>
+  <meta name="description" content="Sport Caffe &amp; Restaurant na Promenadi u Vrnjačkoj Banji. Sportske projekcije, pet-friendly bašta, kafa i opuštena atmosfera." />
+  <link rel="icon" type="image/webp" href="assets/images/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Montserrat:ital,wght@1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:ital,wght@1,700&display=swap&subset=latin-ext"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand-group">
+        <a href="index.html" class="profile-avatar-slot" aria-label="Početna">
+          <img src="slike/logo.webp" alt="Sport Caffe &amp; Restaurant logo" />
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active" data-i18n="nav_home">Početna</a></li>
+            <li><a href="index.html#o-nama" data-i18n="nav_about">O nama</a></li>
+            <li><a href="meni.html" data-i18n="nav_menu">Meni</a></li>
+            <li><a href="index.html#galerija" data-i18n="nav_gallery">Galerija</a></li>
+            <li><a href="index.html#video" data-i18n="nav_video">Video</a></li>
+            <li><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" id="btnSr" aria-pressed="true">SR</button>
+          <button type="button" class="lang-btn" id="btnEn" aria-pressed="false">EN</button>
+        </div>
+        <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="pocetna">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero_eyebrow">Vrnjačka Banja • Promenada • Pet-Friendly</span>
+          <h1 class="site-title" data-i18n="hero_title">Tvoj sportski kutak na Promenadi.</h1>
+          <p data-i18n="hero_subtitle">
+            Sport Caffe &amp; Restaurant u Vrnjačkoj Banji, blizu Zepter Hotela — sportske projekcije,
+            opuštena bašta i dobrodošlica za tebe i tvog psa.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="meni.html" data-i18n="cta_menu">Pogledaj meni</a>
+            <a class="btn btn-ghost" href="kontakt.html" data-i18n="cta_contact">Kontaktiraj nas</a>
+          </div>
+        </div>
+        <div class="hero-collage">
+          <div class="img-box hero-main-box">
+            <img src="slike/slika1.webp" alt="Sport Caffe &amp; Restaurant — glavna slika" loading="eager" />
+          </div>
+          <div class="hero-collage-side">
+            <div class="img-box"><img src="slike/slika2.webp" alt="Bašta na Promenadi" loading="lazy" /></div>
+            <div class="img-box"><img src="slike/slika3.webp" alt="Pet-friendly atmosfera" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="o-nama">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title" data-i18n="about_title">O nama</h2>
+          <p data-i18n="about_text">
+            Na samoj Promenadi u Vrnjačkoj Banji spajamo jutarnju kafu, opušten ručak i večernje utakmice.
+            Kao jedan od retkih pet-friendly lokala u banji, kod nas su psi uvek dobrodošli.
+          </p>
+          <div class="values">
+            <div class="card"><strong data-i18n="val_1_title">Sportske projekcije</strong><p data-i18n="val_1_desc">Praćenje utakmica i turnira u društvu.</p></div>
+            <div class="card"><strong data-i18n="val_2_title">Pet-friendly</strong><p data-i18n="val_2_desc">Ljubimci su dobrodošli u bašti i lokalu.</p></div>
+            <div class="card"><strong data-i18n="val_3_title">Promenada</strong><p data-i18n="val_3_desc">Blizu Zepter Hotela i sportskih terena.</p></div>
+          </div>
+        </div>
+        <div class="about-photos">
+          <div class="img-box about-box"><img src="slike/slika4.webp" alt="Bašta lokala" loading="lazy" /></div>
+          <div class="img-box about-box"><img src="slike/slika5.webp" alt="Atmosfera lokala" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerija">
+      <div class="container">
+        <h2 class="section-title" data-i18n="gallery_title">Galerija</h2>
+        <div class="gallery-grid">
+          <figure class="gallery-item"><div class="img-box"><img src="slike/slika1.webp" alt="Atmosfera i projekcije" loading="lazy" /></div><figcaption class="gallery-caption" data-i18n="gal_1">Atmosfera i projekcije</figcaption></figure>
+          <figure class="gallery-item"><div class="img-box"><img src="slike/slika2.webp" alt="Bašta na Promenadi" loading="lazy" /></div><figcaption class="gallery-caption" data-i18n="gal_2">Bašta na Promenadi</figcaption></figure>
+          <figure class="gallery-item"><div class="img-box"><img src="slike/slika3.webp" alt="Pet-friendly kutak" loading="lazy" /></div><figcaption class="gallery-caption" data-i18n="gal_3">Pet-friendly kutak</figcaption></figure>
+          <figure class="gallery-item"><div class="img-box"><img src="slike/slika4.webp" alt="Kafa i napici" loading="lazy" /></div><figcaption class="gallery-caption" data-i18n="gal_4">Kafa i napici</figcaption></figure>
+          <figure class="gallery-item"><div class="img-box"><img src="slike/slika5.webp" alt="Ponuda hrane" loading="lazy" /></div><figcaption class="gallery-caption" data-i18n="gal_5">Ponuda hrane</figcaption></figure>
+          <figure class="gallery-item"><div class="img-box"><img src="slike/slika3.webp" alt="Večernje druženje" loading="lazy" /></div><figcaption class="gallery-caption" data-i18n="gal_6">Večernje druženje</figcaption></figure>
+          <figure class="gallery-item"><div class="img-box"><img src="slike/slika1.webp" alt="Detalji sa šanka" loading="lazy" /></div><figcaption class="gallery-caption" data-i18n="gal_7">Detalji sa šanka</figcaption></figure>
+          <figure class="gallery-item"><div class="img-box"><img src="slike/slika2.webp" alt="Vikend navijanje" loading="lazy" /></div><figcaption class="gallery-caption" data-i18n="gal_8">Vikend navijanje</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="container">
+        <h2 class="section-title" data-i18n="video_title">Video / Reels (@sportcaffevb)</h2>
+        <div class="video-grid">
+          <div class="video-slot">
+            <strong>Reels / TikTok #1</strong>
+            <div class="video-poster-slot"><img src="slike/slika1.webp" alt="Poster Reels 1" loading="lazy" /></div>
+            <p data-i18n="video_missing">Slot za MP4/WebM ili embed.</p>
+          </div>
+          <div class="video-slot">
+            <strong>Reels / TikTok #2</strong>
+            <div class="video-poster-slot"><img src="slike/slika2.webp" alt="Poster Reels 2" loading="lazy" /></div>
+            <p data-i18n="video_missing">Slot za MP4/WebM ili embed.</p>
+          </div>
+          <div class="video-slot">
+            <strong>Matchday Highlight</strong>
+            <div class="video-poster-slot"><img src="slike/slika3.webp" alt="Poster Matchday Highlight" loading="lazy" /></div>
+            <p data-i18n="video_missing">Slot za MP4/WebM ili embed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recenzije">
+      <div class="container">
+        <h2 class="section-title" data-i18n="reviews_title">Recenzije</h2>
+        <div class="reviews-grid">
+          <article class="card"><div class="stars">★★★★★</div><p>[PODATAK NEDOSTAJE – dodati recenziju #1]</p></article>
+          <article class="card"><div class="stars">★★★★★</div><p>[PODATAK NEDOSTAJE – dodati recenziju #2]</p></article>
+          <article class="card"><div class="stars">★★★★★</div><p>[PODATAK NEDOSTAJE – dodati recenziju #3]</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="brand-group">
+        <span class="profile-avatar-slot"><img src="slike/logo.webp" alt="Sport Caffe &amp; Restaurant logo" loading="lazy" /></span>
+      </div>
+      <div>
+        <a href="https://www.instagram.com/sportcaffevb/" target="_blank" rel="noopener">Instagram</a> •
+        <a href="https://www.tiktok.com/@sportcaffevb" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
