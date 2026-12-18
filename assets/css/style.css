@@ -900,3 +900,59 @@ footer {
     aspect-ratio: 16 / 10;
   }
 }
+
+/* Veći logotip u navigacionom baru */
+.site-header .nav-wrap {
+  min-height: 82px;
+}
+
+.site-header .profile-avatar-slot {
+  width: 56px;
+  height: 56px;
+}
+
+.site-header .brand-logo__main {
+  font-size: 1.75rem;
+}
+
+.site-header .brand-logo__sub {
+  font-size: 0.98rem;
+}
+
+/* Veći logotip u footeru */
+footer .profile-avatar-slot {
+  width: 64px;
+  height: 64px;
+}
+
+footer .brand-logo--footer .brand-logo__main {
+  font-size: 2rem;
+}
+
+footer .brand-logo--footer .brand-logo__sub {
+  font-size: 1.1rem;
+}
+
+/* Na telefonu: malo veće nego pre, ali bez prelamanja */
+@media (max-width: 768px) {
+  .site-header .nav-wrap {
+    min-height: 74px;
+  }
+
+  .site-header .profile-avatar-slot {
+    width: 48px;
+    height: 48px;
+  }
+
+  .site-header .brand-logo__main {
+    font-size: 1.45rem;
+  }
+
+  .site-header .brand-logo__sub {
+    font-size: 0.82rem;
+  }
+
+  .nav-links {
+    top: 74px;
+  }
+}
