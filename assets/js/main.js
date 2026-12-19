@@ -1,233 +1,121 @@
-const translations = {
-  sr: {
-    meta_title_home: "Sport Caffe & Restaurant — Vrnjačka Banja",
-    meta_title_menu: "Meni — Sport Caffe & Restaurant",
-    meta_title_contact: "Kontakt — Sport Caffe & Restaurant",
-    nav_home: "Početna",
-    nav_about: "O nama",
-    nav_menu: "Meni",
-    nav_gallery: "Galerija",
-    nav_video: "Video",
-    nav_contact: "Kontakt",
-    hero_eyebrow: "Vrnjačka Banja • Promenada • Pet-Friendly",
-    hero_title: "Sport Caffe & Restaurant",
-    hero_subtitle:
-      "Tvoj sportski kutak na Promenadi u Vrnjačkoj Banji, blizu Zepter Hotela — sportske projekcije, opuštena bašta i dobrodošlica za tebe i tvog psa.",
-    cta_menu: "Pogledaj meni",
-    cta_contact: "Kontaktiraj nas",
-    about_title: "O nama",
-    about_text:
-      "Na samoj Promenadi u Vrnjačkoj Banji spajamo jutarnju kafu, opušten ručak i večernje utakmice. Kao jedan od retkih pet-friendly lokala u banji, kod nas su psi uvek dobrodošli.",
-    val_1_title: "Sportske projekcije",
-    val_1_desc: "Praćenje utakmica i turnira u društvu.",
-    val_2_title: "Pet-friendly",
-    val_2_desc: "Ljubimci su dobrodošli u bašti i lokalu.",
-    val_3_title: "Promenada",
-    val_3_desc: "Blizu Zepter Hotela i sportskih terena.",
-    video_title: "Video",
-    reviews_title: "Recenzije",
-    menu_eyebrow: "Sport Caffe & Restaurant",
-    menu_title: "Meni / Ponuda",
-    menu_subtitle: "Pogledaj našu bogatu galeriju hrane i pića podeljenu po grupama.",
-    cat_coffee: "Kafa",
-    cat_drinks: "Piće",
-    cat_food: "Hrana",
-    cat_specials: "Specijaliteti",
-    tbl_item: "Stavka",
-    tbl_cat: "Kategorija",
-    tbl_price: "Cena",
-    footer_desc:
-      "Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije",
-  },
-  en: {
-    meta_title_home: "Sport Caffe & Restaurant — Vrnjačka Banja",
-    meta_title_menu: "Menu — Sport Caffe & Restaurant",
-    meta_title_contact: "Contact — Sport Caffe & Restaurant",
-    nav_home: "Home",
-    nav_about: "About",
-    nav_menu: "Menu",
-    nav_gallery: "Gallery",
-    nav_video: "Video",
-    nav_contact: "Contact",
-    hero_eyebrow: "Vrnjačka Banja • Promenade • Pet-Friendly",
-    hero_title: "Sport Caffe & Restaurant",
-    hero_subtitle:
-      "Your sports spot on the Promenade in Vrnjačka Banja, near Zepter Hotel — live sports screenings, a relaxed terrace, and a warm welcome for you and your dog.",
-    cta_menu: "View menu",
-    cta_contact: "Contact us",
-    about_title: "About Us",
-    about_text:
-      "Right on the Vrnjačka Banja Promenade, we bring together morning coffee, relaxed lunches, and evening matchdays. As one of the few pet-friendly spots in town, dogs are always welcome.",
-    val_1_title: "Live Sports",
-    val_1_desc: "Watch matches and tournaments together.",
-    val_2_title: "Pet-Friendly",
-    val_2_desc: "Pets are welcome on the terrace and indoors.",
-    val_3_title: "Promenade",
-    val_3_desc: "Near Zepter Hotel and sports courts.",
-    video_title: "Video",
-    reviews_title: "Reviews",
-    menu_eyebrow: "Sport Caffe & Restaurant",
-    menu_title: "Menu / Offer",
-    menu_subtitle: "Explore our food and drinks gallery organized by groups.",
-    cat_coffee: "Coffee",
-    cat_drinks: "Drinks",
-    cat_food: "Food",
-    cat_specials: "Specials",
-    tbl_item: "Item",
-    tbl_cat: "Category",
-    tbl_price: "Price",
-    footer_desc:
-      "Promenada, Vrnjačka Banja • Pet-friendly • Live sports screenings",
-  },
-};
+document.addEventListener("DOMContentLoaded", () => {
+  // Mobilni meni
+  const burger = document.getElementById("burger");
+  const navLinks = document.getElementById("navLinks");
 
-const STORAGE_KEY = "sportcaffe_lang";
-const btnSr = document.getElementById("btnSr");
-const btnEn = document.getElementById("btnEn");
-const burger = document.getElementById("burger");
-const navLinks = document.getElementById("navLinks");
-
-let currentLang = "sr";
-
-function setLanguage(lang) {
-  currentLang = lang === "en" ? "en" : "sr";
-  document.documentElement.lang = currentLang;
-
-  try {
-    localStorage.setItem(STORAGE_KEY, currentLang);
-  } catch (_) {}
-
-  if (btnSr) btnSr.setAttribute("aria-pressed", String(currentLang === "sr"));
-  if (btnEn) btnEn.setAttribute("aria-pressed", String(currentLang === "en"));
-
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    const value = translations[currentLang][key];
-    if (value !== undefined) {
-      el.textContent = value;
-    }
-  });
-
-  const titleEl = document.querySelector("title[data-i18n]");
-  if (titleEl) {
-    const titleKey = titleEl.getAttribute("data-i18n");
-    if (translations[currentLang][titleKey]) {
-      titleEl.textContent = translations[currentLang][titleKey];
-    }
-  }
-}
-
-btnSr?.addEventListener("click", () => setLanguage("sr"));
-btnEn?.addEventListener("click", () => setLanguage("en"));
-
-if (burger && navLinks) {
-  burger.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    burger.setAttribute("aria-expanded", String(isOpen));
-    burger.textContent = isOpen ? "✕" : "☰";
-  });
-
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      burger.setAttribute("aria-expanded", "false");
-      burger.textContent = "☰";
+  if (burger && navLinks) {
+    burger.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", String(open));
     });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        burger.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Video kontrole (play/pause i mute/unmute)
+  document.querySelectorAll("[data-reel]").forEach((frame) => {
+    const video = frame.querySelector("video");
+    const playBtn = frame.querySelector("[data-toggle-play]");
+    const muteBtn = frame.querySelector("[data-toggle-mute]");
+    if (!video) return;
+
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        if (video.paused) {
+          video.play().catch(() => {});
+          playBtn.textContent = "❚❚";
+        } else {
+          video.pause();
+          playBtn.textContent = "▶";
+        }
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        muteBtn.textContent = video.muted ? "🔇" : "🔊";
+      });
+    }
   });
-}
 
-const params = new URLSearchParams(window.location.search);
-let savedLang = null;
-try {
-  savedLang = localStorage.getItem(STORAGE_KEY);
-} catch (_) {
-  savedLang = null;
-}
-setLanguage(params.get("lang") || savedLang || "sr");
+  // Filter galerije u meni.html
+  const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
+  const foodCards = document.querySelectorAll(".food-card[data-cat]");
 
-// Filter galerije hrane i pića na meni.html
-const filterBtns = document.querySelectorAll(".filter-btn");
-const foodCards = document.querySelectorAll(".food-card");
+  if (filterButtons.length && foodCards.length) {
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
 
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const filter = btn.getAttribute("data-filter");
-    filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        foodCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.cat === filter;
+          card.hidden = !match;
+        });
+      });
+    });
+  }
+
+  // Lightbox za galeriju
+  const lightbox = document.getElementById("menuLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+
+  if (lightbox && lightboxImg && lightboxCaption && foodCards.length) {
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      lightboxImg.src = "";
+      lightboxCaption.textContent = "";
+    };
 
     foodCards.forEach((card) => {
-      const cat = card.getAttribute("data-cat");
-      card.hidden = filter !== "all" && cat !== filter;
+      card.addEventListener("click", () => {
+        const src = card.dataset.src || card.querySelector("img")?.getAttribute("src") || "";
+        const caption = card.dataset.caption || card.querySelector("img")?.getAttribute("alt") || "";
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightbox.hidden = false;
+      });
     });
-  });
-});
 
-// Lightbox na klik slike u galeriji
-const lightbox = document.getElementById("menuLightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-const lightboxCaption = document.getElementById("lightboxCaption");
-const lightboxClose = document.getElementById("lightboxClose");
-
-foodCards.forEach((card) => {
-  card.addEventListener("click", () => {
-    if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = card.getAttribute("data-src") || "";
-    lightboxImg.alt = card.getAttribute("data-caption") || "";
-    if (lightboxCaption) {
-      lightboxCaption.textContent = card.getAttribute("data-caption") || "";
-    }
-    lightbox.hidden = false;
-  });
-});
-
-function closeLightbox() {
-  if (lightbox) lightbox.hidden = true;
-}
-
-lightboxClose?.addEventListener("click", closeLightbox);
-lightbox?.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeLightbox();
-});
-
-// Prilagodi okvir videu + neprekidni loop + moderne kontrole
-document.querySelectorAll("[data-reel]").forEach((frame) => {
-  const video = frame.querySelector("video");
-  const media = frame.querySelector(".video-frame__media");
-  const playBtn = frame.querySelector("[data-toggle-play]");
-  const muteBtn = frame.querySelector("[data-toggle-mute]");
-  if (!video || !media) return;
-
-  video.loop = true;
-  video.muted = true;
-
-  const syncRatio = () => {
-    if (video.videoWidth && video.videoHeight) {
-      media.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
-    }
-  };
-
-  if (video.readyState >= 1) {
-    syncRatio();
-  } else {
-    video.addEventListener("loadedmetadata", syncRatio, { once: true });
+    lightboxClose?.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
   }
 
-  video.play().catch(() => {});
+  // Forma za upit na kontakt.html
+  const form = document.getElementById("inquiryForm");
+  const status = document.getElementById("formStatus");
+  if (form && status) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      status.textContent = "Upit je pripremljen. Za brzu rezervaciju pozovite +381 65 966 2616.";
+      form.reset();
+    });
+  }
 
-  playBtn?.addEventListener("click", () => {
-    if (video.paused) {
-      video.play().catch(() => {});
-      playBtn.textContent = "❚❚";
-    } else {
-      video.pause();
-      playBtn.textContent = "▶";
-    }
-  });
-
-  muteBtn?.addEventListener("click", () => {
-    video.muted = !video.muted;
-    muteBtn.textContent = video.muted ? "🔇" : "🔊";
-  });
+  // SR / EN preklopnik (vizuelno stanje dugmadi)
+  const btnSr = document.getElementById("btnSr");
+  const btnEn = document.getElementById("btnEn");
+  if (btnSr && btnEn) {
+    const setLang = (lang) => {
+      document.documentElement.lang = lang;
+      btnSr.setAttribute("aria-pressed", String(lang === "sr"));
+      btnEn.setAttribute("aria-pressed", String(lang === "en"));
+    };
+    btnSr.addEventListener("click", () => setLang("sr"));
+    btnEn.addEventListener("click", () => setLang("en"));
+  }
 });
