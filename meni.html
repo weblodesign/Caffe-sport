@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="meta_title_menu">Meni — Sport caffe</title>
-  <meta name="description" content="Meni i galerija hrane i pića u Sport caffe, Vrnjačka Banja." />
-  <link rel="icon" type="image/webp" href="assets/images/logo.webp" />
+  <title data-i18n="meta_title_menu">Meni — Sport Caffe &amp; Restaurant</title>
+  <meta name="description" content="Meni, galerija od 15 fotografija hrane i pića i video prezentacija — Sport Caffe &amp; Restaurant, Vrnjačka Banja." />
+  <link rel="icon" type="image/webp" href="slike/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:ital,wght@1,700&display=swap&subset=latin-ext"
+    href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Montserrat:ital,wght@1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:ital,wght@1,700&display=swap&subset=latin-ext"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -19,25 +19,25 @@
     <div class="container nav-wrap">
       <div class="brand-group">
         <a href="index.html" class="profile-avatar-slot" aria-label="Početna">
-          <img src="slike/logo.webp" alt="Sport caffe logo" />
+          <img src="slike/logo.webp" alt="Sport Caffe &amp; Restaurant logo" />
         </a>
       </div>
       <div class="nav-right">
-        <nav aria-label="Primary">
+        <nav aria-label="Glavna navigacija">
           <ul class="nav-links" id="navLinks">
             <li><a href="index.html" data-i18n="nav_home">Početna</a></li>
             <li><a href="index.html#o-nama" data-i18n="nav_about">O nama</a></li>
             <li><a href="meni.html" class="active" data-i18n="nav_menu">Meni</a></li>
-            <li><a href="index.html#galerija" data-i18n="nav_gallery">Galerija</a></li>
-            <li><a href="index.html#video" data-i18n="nav_video">Video</a></li>
+            <li><a href="#galerija-menija" data-i18n="nav_gallery">Galerija</a></li>
+            <li><a href="#video-menija" data-i18n="nav_video">Video</a></li>
             <li><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a></li>
           </ul>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
+        <div class="lang-switch" role="group" aria-label="Izbor jezika">
           <button type="button" class="lang-btn" id="btnSr" aria-pressed="true">SR</button>
           <button type="button" class="lang-btn" id="btnEn" aria-pressed="false">EN</button>
         </div>
-        <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+        <button class="burger" id="burger" type="button" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">☰</button>
       </div>
     </div>
   </header>
@@ -45,64 +45,123 @@
   <main>
     <section class="page-banner">
       <div class="container">
-        <span class="eyebrow" data-i18n="menu_eyebrow">GROWTH Paket • Stranica 2/3</span>
+        <span class="eyebrow" data-i18n="menu_eyebrow">Sport Caffe &amp; Restaurant</span>
         <h1 class="site-title" data-i18n="menu_title">Meni / Ponuda</h1>
-        <p data-i18n="menu_subtitle">Prvo zaviri u galeriju hrane i pića, a zatim pogledaj kategorije i cenovnik.</p>
+        <p data-i18n="menu_subtitle">Pogledaj našu bogatu galeriju hrane i pića podeljenu po grupama.</p>
       </div>
     </section>
 
-    <section>
+    <section id="galerija-menija">
       <div class="container">
         <div class="menu-gallery-header">
-          <h2 class="section-title" data-i18n="menu_gallery_title">Galerija hrane i pića</h2>
+          <h2 class="section-title">Galerija hrane i pića</h2>
           <div class="menu-filters" role="tablist" aria-label="Filter galerije">
-            <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filter_all">Sve</button>
-            <button type="button" class="filter-btn" data-filter="food" data-i18n="filter_food">Hrana</button>
-            <button type="button" class="filter-btn" data-filter="drinks" data-i18n="filter_drinks">Piće</button>
-            <button type="button" class="filter-btn" data-filter="coffee" data-i18n="filter_coffee">Kafa</button>
+            <button type="button" class="filter-btn is-active" data-filter="all">Sve (15)</button>
+            <button type="button" class="filter-btn" data-filter="glavna">Glavna jela</button>
+            <button type="button" class="filter-btn" data-filter="rostilj">Roštilj i doručak</button>
+            <button type="button" class="filter-btn" data-filter="pohovana">Pohovana jela</button>
+            <button type="button" class="filter-btn" data-filter="sendvici">Sendviči i salate</button>
+            <button type="button" class="filter-btn" data-filter="prilozi">Prilozi</button>
+            <button type="button" class="filter-btn" data-filter="pice">Piće</button>
+            <button type="button" class="filter-btn" data-filter="ambijent">Ambijent</button>
           </div>
         </div>
 
-        <div class="food-gallery" id="foodGallery">
-          <button type="button" class="food-tile" data-cat="food" data-src="assets/images/meni-hrana-1.webp" data-caption="Matchday burger">
-            <img src="slike/slika1.webp" alt="Matchday burger" loading="eager" />
-            <span class="food-tile__label" data-i18n="dish_3">Matchday burger</span>
+        <div class="food-masonry" id="foodGallery">
+          <button type="button" class="food-card" data-cat="glavna" data-src="slike/bareno meso, pecurke, pomfrit.webp" data-caption="Bareno meso sa pečurkama i pomfritom | Glavna jela">
+            <img src="slike/bareno meso, pecurke, pomfrit.webp" alt="Glavna jela — Bareno meso sa pečurkama i pomfritom" loading="eager" />
           </button>
-          <button type="button" class="food-tile" data-cat="food" data-src="assets/images/meni-hrana-2.webp" data-caption="Glavna jela">
-            <img src="slike/slika2.webp" alt="Glavna jela" loading="lazy" />
-            <span class="food-tile__label" data-i18n="dish_4">Glavna jela</span>
+          <button type="button" class="food-card" data-cat="glavna" data-src="slike/belo meso u belom sosu.webp" data-caption="Belo meso u belom sosu | Glavna jela">
+            <img src="slike/belo meso u belom sosu.webp" alt="Glavna jela — Belo meso u belom sosu" loading="lazy" />
           </button>
-          <button type="button" class="food-tile" data-cat="food" data-src="assets/images/meni-hrana-3.webp" data-caption="Daske za društvo">
-            <img src="slike/slika3.webp" alt="Daske za društvo" loading="lazy" />
-            <span class="food-tile__label" data-i18n="dish_5">Daske za društvo</span>
+          <button type="button" class="food-card" data-cat="rostilj" data-src="slike/cevapi, kobasice.webp" data-caption="Ćevapi, kobasice i kafa — kombinovani obrok | Doručak / kombinovani obroci">
+            <img src="slike/cevapi, kobasice.webp" alt="Doručak / kombinovani obroci — Ćevapi, kobasice i kafa — kombinovani obrok" loading="lazy" />
           </button>
-          <button type="button" class="food-tile" data-cat="food" data-src="assets/images/meni-desert-1.webp" data-caption="Deserti">
-            <img src="slike/slika4.webp" alt="Deserti" loading="lazy" />
-            <span class="food-tile__label" data-i18n="dish_8">Deserti</span>
+          <button type="button" class="food-card" data-cat="glavna" data-src="slike/karadjordjeva i pekarski.webp" data-caption="Karađorđeva šnicla | Glavna jela">
+            <img src="slike/karadjordjeva i pekarski.webp" alt="Glavna jela — Karađorđeva šnicla" loading="lazy" />
           </button>
-          <button type="button" class="food-tile" data-cat="coffee" data-src="assets/images/meni-kafa-1.webp" data-caption="Jutarnja kafa">
-            <img src="slike/slika5.webp" alt="Jutarnja kafa" loading="lazy" />
-            <span class="food-tile__label" data-i18n="dish_1">Jutarnja kafa</span>
+          <button type="button" class="food-card" data-cat="sendvici" data-src="slike/klub sendvici.webp" data-caption="Klub sendviči | Sendviči / brza hrana">
+            <img src="slike/klub sendvici.webp" alt="Sendviči / brza hrana — Klub sendviči" loading="lazy" />
           </button>
-          <button type="button" class="food-tile" data-cat="coffee" data-src="assets/images/meni-kafa-2.webp" data-caption="Kapućino &amp; specijali">
-            <img src="slike/slika3.webp" alt="Kapućino &amp; specijali" loading="lazy" />
-            <span class="food-tile__label" data-i18n="dish_2">Kapućino &amp; specijali</span>
+          <button type="button" class="food-card" data-cat="rostilj" data-src="slike/kobasice.webp" data-caption="Roštiljske kobasice | Roštilj">
+            <img src="slike/kobasice.webp" alt="Roštilj — Roštiljske kobasice" loading="lazy" />
           </button>
-          <button type="button" class="food-tile" data-cat="drinks" data-src="assets/images/meni-pice-1.webp" data-caption="Pivo &amp; craft">
-            <img src="slike/slika1.webp" alt="Pivo &amp; craft" loading="lazy" />
-            <span class="food-tile__label" data-i18n="dish_6">Pivo &amp; craft</span>
+          <button type="button" class="food-card" data-cat="prilozi" data-src="slike/pekarski krompiri.webp" data-caption="Pekarski krompir | Prilozi">
+            <img src="slike/pekarski krompiri.webp" alt="Prilozi — Pekarski krompir" loading="lazy" />
           </button>
-          <button type="button" class="food-tile" data-cat="drinks" data-src="assets/images/meni-pice-2.webp" data-caption="Kokteli &amp; sokovi">
-            <img src="slike/slika2.webp" alt="Kokteli &amp; sokovi" loading="lazy" />
-            <span class="food-tile__label" data-i18n="dish_7">Kokteli &amp; sokovi</span>
+          <button type="button" class="food-card" data-cat="pice" data-src="slike/pivo.webp" data-caption="Točeno pivo | Piće">
+            <img src="slike/pivo.webp" alt="Piće — Točeno pivo" loading="lazy" />
+          </button>
+          <button type="button" class="food-card" data-cat="pohovana" data-src="slike/pohovana piletina i pekarski krompiri.webp" data-caption="Pohovana piletina sa pekarskim krompirom | Pohovana jela">
+            <img src="slike/pohovana piletina i pekarski krompiri.webp" alt="Pohovana jela — Pohovana piletina sa pekarskim krompirom" loading="lazy" />
+          </button>
+          <button type="button" class="food-card" data-cat="pohovana" data-src="slike/pohovana piletina komad i ponfrit.webp" data-caption="Pohovana piletina sa pomfritom | Pohovana jela">
+            <img src="slike/pohovana piletina komad i ponfrit.webp" alt="Pohovana jela — Pohovana piletina sa pomfritom" loading="lazy" />
+          </button>
+          <button type="button" class="food-card" data-cat="pohovana" data-src="slike/pohovana piletina na tortilji debljoj.webp" data-caption="Pohovana piletina u debeloj tortilji | Pohovana jela / sendviči">
+            <img src="slike/pohovana piletina na tortilji debljoj.webp" alt="Pohovana jela / sendviči — Pohovana piletina u debeloj tortilji" loading="lazy" />
+          </button>
+          <button type="button" class="food-card" data-cat="pohovana" data-src="slike/pohovani kackavalj.webp" data-caption="Pohovani kačkavalj | Pohovana jela / predjela">
+            <img src="slike/pohovani kackavalj.webp" alt="Pohovana jela / predjela — Pohovani kačkavalj" loading="lazy" />
+          </button>
+          <button type="button" class="food-card" data-cat="sendvici" data-src="slike/salata, kobasice, senvic, kackavalj.webp" data-caption="Salata sa kobasicama, sendvičima i kačkavaljem | Salate / hladna predjela">
+            <img src="slike/salata, kobasice, senvic, kackavalj.webp" alt="Salate / hladna predjela — Salata sa kobasicama, sendvičima i kačkavaljem" loading="lazy" />
+          </button>
+          <button type="button" class="food-card" data-cat="pice" data-src="slike/kafa.webp" data-caption="Kafa | Piće">
+            <img src="slike/kafa.webp" alt="Piće — Kafa" loading="lazy" />
+          </button>
+          <button type="button" class="food-card" data-cat="pice" data-src="slike/sok malina.jpeg" data-caption="Sok od maline | Piće">
+            <img src="slike/sok malina.jpeg" alt="Piće — Sok od maline" loading="lazy" />
           </button>
         </div>
 
+        <!-- 3 NEPREKIDNA VIDEO FRAME-A: KRILCA, PALAČINKE, PICA -->
+        <div id="video-menija" class="menu-video-block">
+          <h2 class="section-title">Video</h2>
+          <div class="video-showcase">
+            <figure class="video-frame video-frame--modern" data-reel>
+              <div class="video-frame__media">
+                <video autoplay muted loop playsinline preload="metadata" poster="slike/pohovana piletina i pekarski krompiri.webp" aria-label="Krilca">
+                  <source src="slike/krilca.mp4" type="video/mp4" />
+                </video>
+                <div class="reel-controls">
+                  <button type="button" class="reel-btn" data-toggle-play aria-label="Pauza ili pusti">❚❚</button>
+                  <button type="button" class="reel-btn" data-toggle-mute aria-label="Zvuk">🔇</button>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="video-frame video-frame--modern" data-reel>
+              <div class="video-frame__media">
+                <video autoplay muted loop playsinline preload="metadata" poster="slike/karadjordjeva i pekarski.webp" aria-label="Palačinke">
+                  <source src="slike/palacinke.mp4" type="video/mp4" />
+                </video>
+                <div class="reel-controls">
+                  <button type="button" class="reel-btn" data-toggle-play aria-label="Pauza ili pusti">❚❚</button>
+                  <button type="button" class="reel-btn" data-toggle-mute aria-label="Zvuk">🔇</button>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="video-frame video-frame--modern" data-reel>
+              <div class="video-frame__media">
+                <video autoplay muted loop playsinline preload="metadata" poster="slike/klub sendvici.webp" aria-label="Pica">
+                  <source src="slike/pizza.mp4" type="video/mp4" />
+                </video>
+                <div class="reel-controls">
+                  <button type="button" class="reel-btn" data-toggle-play aria-label="Pauza ili pusti">❚❚</button>
+                  <button type="button" class="reel-btn" data-toggle-mute aria-label="Zvuk">🔇</button>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
         <div class="menu-grid" style="margin-top: 2.5rem;">
-          <div class="card"><h3 data-i18n="cat_coffee">Kafa</h3><p>[PODATAK NEDOSTAJE – dodati kompletan meni]</p></div>
-          <div class="card"><h3 data-i18n="cat_drinks">Piće</h3><p>[PODATAK NEDOSTAJE – dodati kompletan meni]</p></div>
-          <div class="card"><h3 data-i18n="cat_food">Hrana</h3><p>[PODATAK NEDOSTAJE – dodati kompletan meni]</p></div>
-          <div class="card"><h3 data-i18n="cat_specials">Specijaliteti</h3><p>[PODATAK NEDOSTAJE – dodati kompletan meni]</p></div>
+          <div class="card"><h3 data-i18n="cat_coffee">Kafa</h3><p>nema</p></div>
+          <div class="card"><h3 data-i18n="cat_drinks">Piće</h3><p>nema</p></div>
+          <div class="card"><h3 data-i18n="cat_food">Hrana</h3><p>nema</p></div>
+          <div class="card"><h3 data-i18n="cat_specials">Specijaliteti</h3><p>nema</p></div>
         </div>
 
         <table>
@@ -114,17 +173,27 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>[PODATAK NEDOSTAJE – dodati kompletan meni]</td><td>Kafa</td><td>—</td></tr>
-            <tr><td>[PODATAK NEDOSTAJE – dodati kompletan meni]</td><td>Piće</td><td>—</td></tr>
-            <tr><td>[PODATAK NEDOSTAJE – dodati kompletan meni]</td><td>Hrana</td><td>—</td></tr>
-            <tr><td>[PODATAK NEDOSTAJE – dodati kompletan meni]</td><td>Specijaliteti</td><td>—</td></tr>
+            <tr><td>Bareno meso sa pečurkama i pomfritom</td><td>Glavna jela</td><td>nema</td></tr>
+            <tr><td>Belo meso u belom sosu</td><td>Glavna jela</td><td>nema</td></tr>
+            <tr><td>Karađorđeva šnicla</td><td>Glavna jela</td><td>nema</td></tr>
+            <tr><td>Ćevapi, kobasice i kafa — kombinovani obrok</td><td>Doručak / kombinovani obroci</td><td>nema</td></tr>
+            <tr><td>Roštiljske kobasice</td><td>Roštilj</td><td>nema</td></tr>
+            <tr><td>Pohovana piletina sa pekarskim krompirom</td><td>Pohovana jela</td><td>nema</td></tr>
+            <tr><td>Pohovana piletina sa pomfritom</td><td>Pohovana jela</td><td>nema</td></tr>
+            <tr><td>Pohovana piletina u debeloj tortilji</td><td>Pohovana jela / sendviči</td><td>nema</td></tr>
+            <tr><td>Pohovani kačkavalj</td><td>Pohovana jela / predjela</td><td>nema</td></tr>
+            <tr><td>Klub sendviči</td><td>Sendviči / brza hrana</td><td>nema</td></tr>
+            <tr><td>Salata sa kobasicama, sendvičima i kačkavaljem</td><td>Salate / hladna predjela</td><td>nema</td></tr>
+            <tr><td>Pekarski krompir</td><td>Prilozi</td><td>nema</td></tr>
+            <tr><td>Točeno pivo</td><td>Piće</td><td>nema</td></tr>
+            <tr><td>Sok od maline</td><td>Piće</td><td>nema</td></tr>
           </tbody>
         </table>
       </div>
     </section>
   </main>
 
-  <div class="lightbox" id="menuLightbox" hidden aria-modal="true" role="dialog">
+  <div class="lightbox" id="menuLightbox" hidden aria-modal="true" role="dialog" aria-label="Uvećana fotografija">
     <div class="lightbox__panel">
       <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Zatvori">✕</button>
       <img id="lightboxImg" src="" alt="" />
@@ -135,10 +204,8 @@
   <footer>
     <div class="container footer-grid">
       <div class="brand-group">
-        <span class="profile-avatar-slot"><img src="slike/logo.webp" alt="Sport caffe logo" loading="lazy" /></span>
-        <div>
-          <p data-i18n="footer_desc">Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije</p>
-        </div>
+        <span class="profile-avatar-slot"><img src="slike/logo.webp" alt="Sport Caffe &amp; Restaurant logo" loading="lazy" /></span>
+        <p data-i18n="footer_desc">Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije</p>
       </div>
       <div>
         <a href="https://www.instagram.com/sportcaffevb/" target="_blank" rel="noopener">Instagram</a> •
