@@ -30,7 +30,7 @@ body {
   overflow-x: clip;
   max-width: 100%;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  background: radial-gradient(circle at top, #1c1f27 0%, var(--bg) 56%);
+  background: radial-gradient(circle at top, #211912 0%, var(--bg) 56%);
   color: var(--text);
   line-height: 1.65;
   -webkit-text-size-adjust: 100%;
@@ -153,13 +153,15 @@ a {
 
 .burger {
   display: none;
-  border: 1px solid var(--border);
+  place-items: center;
+  border: 1px solid var(--gold-soft);
   background: var(--surface);
-  color: var(--text);
-  width: 40px;
-  height: 40px;
+  color: var(--gold-bright);
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
+  line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -342,7 +344,7 @@ section {
   color: var(--muted);
 }
 
-/* Video / Reels — Mali Narandžasto-Zlatni Glass-Glow Frame */
+/* Video / Reels — Mali Narandžasto-Zlatni Glass-Glow Frame (početna + meni) */
 .video-frame {
   margin: 0;
   width: 100%;
@@ -361,14 +363,14 @@ section {
     0 14px 30px rgba(0, 0, 0, 0.56),
     0 0 24px var(--gold-glow);
   aspect-ratio: 9 / 16;
-  width: min(100%, clamp(185px, 32vw, 270px));
-  max-height: clamp(290px, 48svh, 430px);
+  width: min(100%, clamp(175px, 28vw, 250px));
+  max-height: clamp(270px, 44svh, 390px);
   margin-inline: auto;
 }
 
 .video-frame--hero .video-frame__media {
-  width: min(100%, clamp(195px, 34vw, 290px));
-  max-height: clamp(310px, 52svh, 460px);
+  width: min(100%, clamp(185px, 30vw, 265px));
+  max-height: clamp(290px, 46svh, 415px);
 }
 
 .video-frame--modern .video-frame__media::after {
@@ -416,13 +418,13 @@ section {
 
 .video-grid--single {
   display: grid;
-  grid-template-columns: minmax(0, 300px);
+  grid-template-columns: minmax(0, 270px);
   justify-content: center;
 }
 
 .video-showcase {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 270px));
+  grid-template-columns: repeat(3, minmax(0, 250px));
   justify-content: center;
   gap: 1rem;
 }
@@ -635,7 +637,7 @@ footer {
   gap: 0.9rem;
 }
 
-/* Tablet & Mobile */
+/* Tablet & Mobile — Hamburger bar aktivan */
 @media (max-width: 960px) {
   .hero-grid,
   .two-col,
@@ -650,12 +652,11 @@ footer {
   }
 
   .video-showcase {
-    grid-template-columns: repeat(2, minmax(0, 240px));
+    grid-template-columns: repeat(2, minmax(0, 220px));
   }
 
   .burger {
-    display: inline-grid;
-    place-items: center;
+    display: grid;
   }
 
   .nav-links {
@@ -665,7 +666,7 @@ footer {
     left: 0;
     right: 0;
     background: rgba(11, 12, 15, 0.98);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gold-soft);
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -689,6 +690,10 @@ footer {
     width: calc(100% - 1rem);
   }
 
+  .burger {
+    display: grid;
+  }
+
   .values,
   .contact-photos,
   .food-masonry,
@@ -710,7 +715,7 @@ footer {
 
   .video-frame--modern .video-frame__media,
   .video-frame--hero .video-frame__media {
-    width: min(100%, 220px);
-    max-height: 340px;
+    width: min(100%, 200px);
+    max-height: 310px;
   }
 }
