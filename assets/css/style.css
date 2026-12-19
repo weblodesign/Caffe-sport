@@ -956,3 +956,143 @@ footer .brand-logo--footer .brand-logo__sub {
     top: 74px;
   }
 }
+
+/* === TAMNO SIVA / ANTRACIT TEMA (nalepiti na kraj style.css) === */
+:root {
+  --bg: #111315;
+  --surface: #1A1D21;
+  --surface-elevated: #22262C;
+  --primary: #1F2429;
+  --primary-dark: #0C0E10;
+  --accent: #C88A3B;
+  --accent-soft: #F3D3A3;
+  --brand-red: #B81D38;
+  --brand-ink: #F5F6F7;
+  --text: #ECEFF1;
+  --muted: #A6B0B8;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3, .site-title, .section-title {
+  color: #FFFFFF;
+}
+
+.site-header {
+  background: rgba(17, 19, 21, 0.92);
+  border-bottom: 1px solid var(--border);
+}
+
+.lang-switch {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.lang-btn[aria-pressed="true"] {
+  color: #111315;
+}
+
+.hero,
+.page-banner {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(184, 29, 56, 0.18), transparent 45%),
+    linear-gradient(135deg, #16191D 0%, #0E1012 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  background: rgba(200, 138, 59, 0.14);
+  border-color: rgba(200, 138, 59, 0.55);
+  color: var(--accent-soft);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #111315;
+}
+
+.btn-primary:hover {
+  background: #D69B4E;
+}
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.img-box {
+  background: var(--surface);
+  border-color: rgba(200, 138, 59, 0.35);
+}
+
+.card,
+.gallery-item,
+table,
+.lightbox__panel {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.video-slot {
+  background: linear-gradient(160deg, var(--surface-elevated), var(--primary-dark));
+  border: 1px solid var(--border);
+}
+
+th {
+  background: var(--surface-elevated);
+  color: var(--accent-soft);
+}
+
+input,
+textarea {
+  background: var(--primary-dark);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.filter-btn {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.filter-btn.is-active {
+  background: var(--accent);
+  color: #111315;
+  border-color: var(--accent);
+}
+
+.food-tile {
+  background: var(--primary-dark);
+  border-color: var(--border);
+}
+
+.food-tile__label {
+  background: linear-gradient(transparent, rgba(12, 14, 16, 0.92));
+}
+
+.lightbox__close {
+  background: var(--surface-elevated);
+}
+
+footer {
+  background: var(--primary-dark);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 1024px) {
+  .nav-links {
+    background: var(--primary-dark);
+    border-bottom-color: var(--border);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  }
+}
