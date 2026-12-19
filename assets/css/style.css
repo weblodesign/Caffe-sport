@@ -696,3 +696,108 @@ footer {
     max-height: 62svh;
   }
 }
+
+/* Video / Reels — Mali Glass-Glow Frame */
+.video-frame {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.video-frame--modern .video-frame__media {
+  position: relative;
+  border-radius: calc(var(--radius) + 2px);
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(242, 213, 114, 0.28), rgba(12, 13, 16, 0.92));
+  padding: 2px;
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.35),
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    0 0 22px var(--gold-glow);
+  aspect-ratio: 9 / 16;
+  width: min(100%, clamp(185px, 32vw, 270px));
+  max-height: clamp(290px, 48svh, 430px);
+  margin-inline: auto;
+}
+
+.video-frame--hero .video-frame__media {
+  width: min(100%, clamp(195px, 34vw, 290px));
+  max-height: clamp(310px, 52svh, 460px);
+}
+
+.video-frame--modern .video-frame__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.02) 22%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+  z-index: 2;
+}
+
+.video-frame__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.reel-controls {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  display: flex;
+  gap: 0.35rem;
+  z-index: 4;
+}
+
+.reel-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 213, 114, 0.42);
+  background: rgba(11, 12, 15, 0.8);
+  color: var(--gold-bright);
+  font-size: 0.8rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.video-grid--single {
+  display: grid;
+  grid-template-columns: minmax(0, 300px);
+  justify-content: center;
+}
+
+.video-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 270px));
+  justify-content: center;
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .video-showcase {
+    grid-template-columns: repeat(2, minmax(0, 240px));
+  }
+}
+
+@media (max-width: 600px) {
+  .video-showcase,
+  .video-grid--single {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .video-frame--modern .video-frame__media,
+  .video-frame--hero .video-frame__media {
+    width: min(100%, 220px);
+    max-height: 340px;
+  }
+}
