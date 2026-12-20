@@ -62,26 +62,43 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Lightbox za galeriju
+  // Lightbox za galeriju (otvara se klikom na karticu ili naslov)
   const lightbox = document.getElementById("menuLightbox");
   const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxTag = document.getElementById("lightboxTag");
   const lightboxClose = document.getElementById("lightboxClose");
 
-  if (lightbox && lightboxImg && lightboxCaption && foodCards.length) {
+  if (lightbox && lightboxImg && lightboxTitle && foodCards.length) {
     const closeLightbox = () => {
       lightbox.hidden = true;
       lightboxImg.src = "";
-      lightboxCaption.textContent = "";
+      lightboxImg.alt = "";
+      lightboxTitle.textContent = "";
+      if (lightboxTag) lightboxTag.textContent = "";
     };
 
     foodCards.forEach((card) => {
       card.addEventListener("click", () => {
-        const src = card.dataset.src || card.querySelector("img")?.getAttribute("src") || "";
-        const caption = card.dataset.caption || card.querySelector("img")?.getAttribute("alt") || "";
+        const imgEl = card.querySelector("img");
+        const src = card.dataset.src || imgEl?.getAttribute("src") || "";
+        const title =
+          card.dataset.title ||
+          card.querySelector(".food-card__title")?.textContent?.trim() ||
+          imgEl?.getAttribute("alt") ||
+          "";
+        const meta =
+          card.dataset.meta ||
+          card.querySelector(".food-card__tag")?.textContent?.trim() ||
+          "";
+
         lightboxImg.src = src;
-        lightboxImg.alt = caption;
-        lightboxCaption.textContent = caption;
+        lightboxImg.alt = title;
+        lightboxTitle.textContent = title;
+        if (lightboxTag) {
+          lightboxTag.textContent = meta;
+          lightboxTag.hidden = !meta;
+        }
         lightbox.hidden = false;
       });
     });
