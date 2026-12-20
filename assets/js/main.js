@@ -9,9 +9,25 @@ const TRANSLATIONS = {
     nav_gallery: "Galerija",
     nav_video: "Video",
     nav_contact: "Kontakt",
+    hero_eyebrow: "Vrnjačka Banja • Promenada • Pet-Friendly",
+    hero_title: "Sport Caffe & Restaurant",
+    hero_subtitle: "Tvoj sportski kutak na Promenadi u Vrnjačkoj Banji, blizu Zepter Hotela — sportske projekcije, opuštena bašta i dobrodošlica za tebe i tvog psa.",
+    cta_menu: "Pogledaj meni",
+    cta_contact: "Kontaktiraj nas",
+    about_title: "O nama",
+    about_text: "Na samoj Promenadi u Vrnjačkoj Banji spajamo jutarnju kafu, opušten ručak i večernje utakmice. Kao jedan od retkih pet-friendly lokala u banji, kod nas su psi uvek dobrodošli.",
+    val_1_title: "Sportske projekcije",
+    val_1_desc: "Praćenje utakmica i turnira u društvu.",
+    val_2_title: "Pet-friendly",
+    val_2_desc: "Ljubimci su dobrodošli u bašti i lokalu.",
+    val_3_title: "Promenada",
+    val_3_desc: "Blizu Zepter Hotela i sportskih terena.",
+    video_title: "Video",
+    reviews_title: "Recenzije",
+    footer_desc: "Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije",
     menu_eyebrow: "Sport Caffe & Restaurant",
     menu_title: "Meni / Ponuda",
-    menu_subtitle: "Izaberi kategoriju da prikažeš odgovarajući meni, a ispod te čekaju galerija i video.",
+    menu_subtitle: "Tekstualni meni i fotografije spojeni u jedan pregled — klikni na stavku za uvećanje.",
     menu_groups_eyebrow: "Ponuda po grupama",
     gallery_eyebrow: "Ponuda na tanjiru",
     gallery_title: "Galerija hrane i pića",
@@ -46,13 +62,30 @@ const TRANSLATIONS = {
     desc_poh_pomfrit: "Hrskavi file uz klasični pomfrit.",
     desc_poh_tortilja: "Bogato punjena tortilja za brz i sit obrok.",
     desc_poh_kackavalj: "Topljeni sir u hrskavom pohu.",
-    desc_klub: "Tostirani slojevi, svježe povrće i prilog.",
-    desc_salata: "Bogata plata za dijeljenje u društvu.",
+    desc_klub: "Tostirani slojevi, sveže povrće i prilog.",
+    desc_salata: "Bogata plata za deljenje u društvu.",
     desc_pekarski: "Zapečeni krompir sa začinskim biljem.",
     desc_pivo: "Hladno točeno pivo za opušteno druženje.",
     desc_kafa: "Jutarnja ili popodnevna kafa na Promenadi.",
-    desc_sok: "Voćno osvježenje tokom cijelog dana.",
-    footer_desc: "Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije"
+    desc_sok: "Voćno osveženje tokom celog dana.",
+    contact_eyebrow: "Kontakt",
+    contact_title: "Kontakt / Lokacija",
+    contact_subtitle: "Pronađi nas na Promenadi u Vrnjačkoj Banji ili nam pošalji upit.",
+    contact_photo_1: "Promenada — blizina Zepter Hotela",
+    contact_photo_2: "Pet-friendly bašta za goste i ljubimce",
+    lbl_address: "Adresa:",
+    lbl_phone: "Telefon:",
+    tbl_day: "Dan",
+    tbl_hours: "Radno vreme",
+    days_mon_sun: "Pon – Ned",
+    map_caption: "Promenada, Vrnjačka Banja",
+    map_open: "Otvori veću mapu",
+    form_title: "Forma za upit",
+    form_name: "Ime i prezime",
+    form_phone: "Telefon",
+    form_msg: "Poruka",
+    form_submit: "Pošalji upit",
+    form_sent: "Upit je pripremljen. Za brzu rezervaciju pozovite +381 65 966 2616."
   },
   en: {
     meta_title_home: "Sport Caffe & Restaurant — Vrnjačka Banja",
@@ -64,9 +97,25 @@ const TRANSLATIONS = {
     nav_gallery: "Gallery",
     nav_video: "Video",
     nav_contact: "Contact",
+    hero_eyebrow: "Vrnjačka Banja • Promenade • Pet-Friendly",
+    hero_title: "Sport Caffe & Restaurant",
+    hero_subtitle: "Your sports spot on the Promenade in Vrnjačka Banja, near Zepter Hotel — live screenings, relaxed garden, and a warm welcome for you and your dog.",
+    cta_menu: "View menu",
+    cta_contact: "Contact us",
+    about_title: "About us",
+    about_text: "Right on the Promenade in Vrnjačka Banja we bring together morning coffee, relaxed lunches, and evening matches. As one of the few pet-friendly spots in town, dogs are always welcome.",
+    val_1_title: "Live screenings",
+    val_1_desc: "Watch matches and tournaments together.",
+    val_2_title: "Pet-friendly",
+    val_2_desc: "Pets are welcome in the garden and inside.",
+    val_3_title: "Promenade",
+    val_3_desc: "Near Zepter Hotel and sports courts.",
+    video_title: "Video",
+    reviews_title: "Reviews",
+    footer_desc: "Promenade, Vrnjačka Banja • Pet-friendly • Live screenings",
     menu_eyebrow: "Sport Caffe & Restaurant",
     menu_title: "Menu / Offer",
-    menu_subtitle: "Pick a category to filter the menu, while the gallery and video stay below.",
+    menu_subtitle: "Text menu and photos combined in one view — click any item to enlarge.",
     menu_groups_eyebrow: "Offer by category",
     gallery_eyebrow: "On the plate",
     gallery_title: "Food & drink gallery",
@@ -107,11 +156,29 @@ const TRANSLATIONS = {
     desc_pivo: "Cold draft beer for relaxed hangouts.",
     desc_kafa: "Morning or afternoon coffee on the Promenade.",
     desc_sok: "Fruity refreshment all day long.",
-    footer_desc: "Promenade, Vrnjačka Banja • Pet-friendly • Live screenings"
+    contact_eyebrow: "Contact",
+    contact_title: "Contact / Location",
+    contact_subtitle: "Find us on the Promenade in Vrnjačka Banja or send us an inquiry.",
+    contact_photo_1: "Promenade — near Zepter Hotel",
+    contact_photo_2: "Pet-friendly garden for guests & pets",
+    lbl_address: "Address:",
+    lbl_phone: "Phone:",
+    tbl_day: "Day",
+    tbl_hours: "Hours",
+    days_mon_sun: "Mon – Sun",
+    map_caption: "Promenada, Vrnjačka Banja",
+    map_open: "Open larger map",
+    form_title: "Inquiry form",
+    form_name: "Full name",
+    form_phone: "Phone",
+    form_msg: "Message",
+    form_submit: "Send inquiry",
+    form_sent: "Your inquiry is ready. For quick reservations call +381 65 966 2616."
   }
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  // SR / EN prevod
   const btnSr = document.getElementById("btnSr");
   const btnEn = document.getElementById("btnEn");
   let currentLang = localStorage.getItem("sportcaffe_lang") || "sr";
@@ -155,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Video kontrole
+  // Video kontrole (play/pause i mute/unmute)
   document.querySelectorAll("[data-reel]").forEach((frame) => {
     const video = frame.querySelector("video");
     const playBtn = frame.querySelector("[data-toggle-play]");
@@ -178,46 +245,59 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Filter kategorija MENIJA (ne dira galeriju)
+  // Filter kategorija objedinjenog menija (.menu-paired-card)
   const menuFilterButtons = document.querySelectorAll(".filter-btn[data-menu-filter]");
-  const menuItems = document.querySelectorAll(".menu-editorial-item[data-menu-cat]");
+  const pairedCards = document.querySelectorAll(".menu-paired-card[data-menu-cat]");
 
-  if (menuFilterButtons.length && menuItems.length) {
+  if (menuFilterButtons.length && pairedCards.length) {
+    const setActiveFilter = (filter) => {
+      menuFilterButtons.forEach((btn) => {
+        const isActive = btn.dataset.menuFilter === filter;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+
+      pairedCards.forEach((card) => {
+        const match = filter === "all" || card.dataset.menuCat === filter;
+        card.hidden = !match;
+      });
+    };
+
     menuFilterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const filter = btn.dataset.menuFilter;
-        menuFilterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-
-        menuItems.forEach((item) => {
-          const match = filter === "all" || item.dataset.menuCat === filter;
-          item.hidden = !match;
-        });
+        const filter = btn.dataset.menuFilter || "all";
+        setActiveFilter(filter);
       });
     });
+
+    const initialActive =
+      document.querySelector(".filter-btn[data-menu-filter].is-active")?.dataset.menuFilter || "all";
+    setActiveFilter(initialActive);
   }
 
-  // Lightbox samo za galeriju
-  const galleryCards = document.querySelectorAll("#foodGallery .food-card");
+  // Lightbox na klik kartice u meniju
   const lightbox = document.getElementById("menuLightbox");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxTitle = document.getElementById("lightboxTitle");
   const lightboxTag = document.getElementById("lightboxTag");
   const lightboxClose = document.getElementById("lightboxClose");
 
-  if (lightbox && lightboxImg && lightboxTitle && galleryCards.length) {
+  if (lightbox && lightboxImg && lightboxTitle && pairedCards.length) {
     const closeLightbox = () => {
       lightbox.hidden = true;
       lightboxImg.src = "";
       lightboxImg.alt = "";
       lightboxTitle.textContent = "";
-      if (lightboxTag) lightboxTag.textContent = "";
+      if (lightboxTag) {
+        lightboxTag.textContent = "";
+        lightboxTag.hidden = true;
+      }
     };
 
-    galleryCards.forEach((card) => {
+    pairedCards.forEach((card) => {
       card.addEventListener("click", () => {
         const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.sr;
-        const imgEl = card.querySelector("img");
-        const src = card.dataset.src || imgEl?.getAttribute("src") || "";
+        const src = card.dataset.src || card.querySelector("img")?.getAttribute("src") || "";
         const title =
           (card.dataset.titleKey && dict[card.dataset.titleKey]) ||
           card.dataset.title ||
@@ -246,4 +326,40 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
     });
   }
+
+  // Forma za upit na kontakt.html
+  const form = document.getElementById("inquiryForm");
+  const status = document.getElementById("formStatus");
+  if (form && status) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.sr;
+      status.textContent = dict.form_sent;
+      form.reset();
+    });
+  }
+});
+
+// Sigurno filtriranje menija (radi i preko event delegation-a)
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter-btn[data-menu-filter], .filter-btn[data-filter]");
+  if (!btn) return;
+
+  const filter = (btn.dataset.menuFilter || btn.dataset.filter || "all").trim();
+  const filterGroup = btn.closest(".menu-filters") || document;
+
+  filterGroup.querySelectorAll(".filter-btn").forEach((b) => {
+    const active = b === btn;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-selected", String(active));
+  });
+
+  const cards = document.querySelectorAll("#menuPairedList .menu-paired-card, .menu-paired-card[data-menu-cat]");
+  cards.forEach((card) => {
+    const cat = (card.dataset.menuCat || card.dataset.cat || "").trim();
+    const show = filter === "all" || cat === filter;
+
+    card.hidden = !show;
+    card.style.display = show ? "" : "none";
+  });
 });
