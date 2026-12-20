@@ -30,14 +30,15 @@ body {
   overflow-x: clip;
   max-width: 100%;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  background: radial-gradient(circle at top, #14161c 0%, var(--bg) 56%);
+  background: radial-gradient(circle at top, #1c1f27 0%, var(--bg) 56%);
   color: var(--text);
   line-height: 1.65;
   -webkit-text-size-adjust: 100%;
 }
 
 img,
-video {
+video,
+iframe {
   display: block;
   max-width: 100%;
 }
@@ -310,7 +311,7 @@ section {
   object-fit: cover;
 }
 
-/* Contact frames */
+/* Contact frames & Map */
 .contact-photos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -344,7 +345,62 @@ section {
   color: var(--muted);
 }
 
-/* Video / Reels — Mali Narandžasto-Zlatni Glass-Glow Frame */
+.contact-info-card {
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.contact-info-card p {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.contact-info-card strong {
+  color: var(--text);
+}
+
+.contact-info-card a:hover,
+.map-box a:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+.map-card {
+  margin-top: 1.25rem;
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), 0 0 22px rgba(232, 155, 45, 0.14);
+}
+
+.map-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 230px;
+  background: var(--surface-2);
+}
+
+.map-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: invert(92%) hue-rotate(180deg) contrast(92%) saturate(110%);
+}
+
+.map-box {
+  margin: 0;
+  padding: 0.72rem 0.95rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Video / Reels — Glass-Glow Frame */
 .video-frame {
   margin: 0;
   width: 100%;
@@ -539,12 +595,24 @@ section {
 .menu-grid,
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 0.95rem;
 }
 
 .reviews-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.menu-list {
+  margin: 0.65rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--muted);
+}
+
+.menu-list li::marker {
+  color: var(--gold-bright);
 }
 
 .stars {
@@ -557,7 +625,7 @@ section {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1.4rem;
+  margin-top: 1.25rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -576,12 +644,6 @@ td {
 
 tr:last-child td {
   border-bottom: 0;
-}
-
-.map-box {
-  margin-top: 1rem;
-  text-align: center;
-  color: var(--muted);
 }
 
 .form-row {
@@ -704,7 +766,7 @@ footer {
   gap: 0.9rem;
 }
 
-/* Tablet & Mobile — Hamburger bar aktivan */
+/* Tablet & Mobile */
 @media (max-width: 960px) {
   .hero-grid,
   .two-col,
@@ -713,7 +775,6 @@ footer {
   }
 
   .values,
-  .menu-grid,
   .reviews-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -763,12 +824,16 @@ footer {
 
   .values,
   .contact-photos,
-  .menu-grid,
   .reviews-grid,
   .video-showcase,
   .video-grid--single {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.8rem;
+  }
+
+  .map-embed {
+    aspect-ratio: 4 / 3;
+    min-height: 210px;
   }
 
   .food-masonry {
@@ -804,5 +869,110 @@ footer {
   .video-frame--hero .video-frame__media {
     width: min(100%, 200px);
     max-height: 310px;
+  }
+}
+.menu-paired-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.menu-paired-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  align-items: center;
+  gap: 1.15rem;
+  width: 100%;
+  padding: 1.05rem 1.2rem;
+  text-align: left;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 50%, rgba(232, 155, 45, 0.14), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(20, 22, 28, 0.96));
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-paired-card:hover,
+.menu-paired-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold-soft);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.56), 0 0 22px rgba(232, 155, 45, 0.18);
+  outline: none;
+}
+
+.menu-paired-card__text {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.menu-paired-card__tag {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.menu-paired-card__title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--text);
+  border-bottom: 1px dashed rgba(255, 190, 79, 0.24);
+  padding-bottom: 0.35rem;
+}
+
+.menu-paired-card__desc {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.menu-paired-card__plate {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold-soft);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(232, 155, 45, 0.2);
+  flex-shrink: 0;
+  background: var(--surface-2);
+}
+
+.menu-paired-card__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.menu-paired-card:hover .menu-paired-card__plate img {
+  transform: scale(1.06);
+}
+
+@media (max-width: 860px) {
+  .menu-paired-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-paired-card {
+    grid-template-columns: minmax(0, 1fr) 82px;
+    gap: 0.85rem;
+    padding: 0.85rem 0.95rem;
+  }
+
+  .menu-paired-card__plate {
+    width: 82px;
+    height: 82px;
+  }
+
+  .menu-paired-card__title {
+    font-size: 0.94rem;
   }
 }

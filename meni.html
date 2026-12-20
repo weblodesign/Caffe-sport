@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="meta_title_menu">Meni — Sport Caffe &amp; Restaurant</title>
-  <meta name="description" content="Meni, galerija od 15 fotografija hrane i pića i video prezentacija — Sport Caffe &amp; Restaurant, Vrnjačka Banja." />
+  <meta name="description" content="Meni i galerija hrane i pića u jednom pregledu, plus video prezentacija — Sport Caffe &amp; Restaurant, Vrnjačka Banja." />
   <link rel="icon" type="image/webp" href="slike/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +28,6 @@
             <li><a href="index.html" data-i18n="nav_home">Početna</a></li>
             <li><a href="index.html#o-nama" data-i18n="nav_about">O nama</a></li>
             <li><a href="meni.html" class="active" data-i18n="nav_menu">Meni</a></li>
-            <li><a href="#galerija-menija" data-i18n="nav_gallery">Galerija</a></li>
             <li><a href="#video-menija" data-i18n="nav_video">Video</a></li>
             <li><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a></li>
           </ul>
@@ -43,206 +42,167 @@
   </header>
 
   <main>
-    <section class="page-banner">
-      <div class="container">
+    <section class="page-banner luxury-banner">
+      <div class="container luxury-banner__inner">
         <span class="eyebrow" data-i18n="menu_eyebrow">Sport Caffe &amp; Restaurant</span>
         <h1 class="site-title" data-i18n="menu_title">Meni / Ponuda</h1>
+        <p data-i18n="menu_subtitle">Tekstualni meni i fotografije spojeni u jedan pregled — klikni na stavku za uvećanje.</p>
       </div>
     </section>
 
-    <!-- 1. MENI GORE (KARTICE PO GRUPAMA, BEZ TABELE) -->
-    <section id="meni-ponuda" style="padding-bottom: 1.5rem;">
-      <div class="container">
-        <span class="eyebrow" data-i18n="menu_groups_eyebrow">Ponuda po grupama</span>
-        <h2 class="section-title" data-i18n="nav_menu">Meni</h2>
-
-        <div class="menu-grid">
-          <article class="card">
-            <h3 data-i18n="cat_glavna">Glavna jela</h3>
-            <ul class="menu-list">
-              <li data-i18n="item_bareno">Bareno meso sa pečurkama i pomfritom</li>
-              <li data-i18n="item_belo">Belo meso u belom sosu</li>
-              <li data-i18n="item_karadjordjeva">Karađorđeva šnicla</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="cat_rostilj">Roštilj i doručak</h3>
-            <ul class="menu-list">
-              <li data-i18n="item_cevapi">Ćevapi, kobasice i kafa — kombinovani obrok</li>
-              <li data-i18n="item_kobasice">Roštiljske kobasice</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="cat_pohovana">Pohovana jela</h3>
-            <ul class="menu-list">
-              <li data-i18n="item_poh_pekarski">Pohovana piletina sa pekarskim krompirom</li>
-              <li data-i18n="item_poh_pomfrit">Pohovana piletina sa pomfritom</li>
-              <li data-i18n="item_poh_tortilja">Pohovana piletina u debeloj tortilji</li>
-              <li data-i18n="item_poh_kackavalj">Pohovani kačkavalj</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="cat_sendvici">Sendviči, salate i prilozi</h3>
-            <ul class="menu-list">
-              <li data-i18n="item_klub">Klub sendviči</li>
-              <li data-i18n="item_salata">Salata sa kobasicama, sendvičima i kačkavaljem</li>
-              <li data-i18n="item_pekarski">Pekarski krompir</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="cat_drinks">Piće</h3>
-            <ul class="menu-list">
-              <li data-i18n="item_kafa">Kafa</li>
-              <li data-i18n="item_pivo">Točeno pivo</li>
-              <li data-i18n="item_sok">Sok od maline</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. GALERIJA (15 SLIKA SA NASLOVIMA I FILTERIMA) -->
-    <section id="galerija-menija">
+    <!-- OBJEDINJENI MENI + GALERIJA (TEKST LEVO, OKRUGLA SLIKA DESNO) -->
+    <section id="meni-ponuda" class="luxury-menu-section">
       <div class="container">
         <div class="menu-gallery-header">
           <div>
-            <span class="eyebrow" data-i18n="gallery_eyebrow">Ponuda na tanjiru</span>
-            <h2 class="section-title" style="margin-bottom: 0;" data-i18n="gallery_title">Galerija hrane i pića</h2>
+            <span class="eyebrow" data-i18n="menu_groups_eyebrow">Ponuda po grupama</span>
+            <h2 class="section-title" style="margin-bottom: 0;" data-i18n="nav_menu">Meni</h2>
           </div>
-          <div class="menu-filters" role="tablist" aria-label="Filter galerije">
-            <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filter_all">Sve (15)</button>
-            <button type="button" class="filter-btn" data-filter="glavna" data-i18n="cat_glavna">Glavna jela</button>
-            <button type="button" class="filter-btn" data-filter="rostilj" data-i18n="cat_rostilj">Roštilj i doručak</button>
-            <button type="button" class="filter-btn" data-filter="pohovana" data-i18n="cat_pohovana">Pohovana jela</button>
-            <button type="button" class="filter-btn" data-filter="sendvici" data-i18n="filter_sendvici">Sendviči i salate</button>
-            <button type="button" class="filter-btn" data-filter="prilozi" data-i18n="filter_prilozi">Prilozi</button>
-            <button type="button" class="filter-btn" data-filter="pice" data-i18n="cat_drinks">Piće</button>
+          <div class="menu-filters" id="menuCategoryFilters" role="tablist" aria-label="Filter menija">
+            <button type="button" class="filter-btn is-active" data-menu-filter="all" data-i18n="filter_all">Sve (15)</button>
+            <button type="button" class="filter-btn" data-menu-filter="glavna" data-i18n="cat_glavna">Glavna jela</button>
+            <button type="button" class="filter-btn" data-menu-filter="rostilj" data-i18n="cat_rostilj">Roštilj i doručak</button>
+            <button type="button" class="filter-btn" data-menu-filter="pohovana" data-i18n="cat_pohovana">Pohovana jela</button>
+            <button type="button" class="filter-btn" data-menu-filter="sendvici" data-i18n="filter_sendvici">Sendviči i salate</button>
+            <button type="button" class="filter-btn" data-menu-filter="prilozi" data-i18n="filter_prilozi">Prilozi</button>
+            <button type="button" class="filter-btn" data-menu-filter="pice" data-i18n="cat_drinks">Piće</button>
           </div>
         </div>
 
-        <div class="food-masonry" id="foodGallery">
-          <button type="button" class="food-card" data-cat="glavna" data-src="slike/bareno meso, pecurke, pomfrit.webp" data-title-key="item_bareno" data-meta-key="cat_glavna" data-title="Bareno meso sa pečurkama i pomfritom" data-meta="Glavna jela">
-            <img src="slike/bareno meso, pecurke, pomfrit.webp" alt="Bareno meso sa pečurkama i pomfritom" loading="eager" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_glavna">Glavna jela</span>
-              <span class="food-card__title" data-i18n="item_bareno">Bareno meso sa pečurkama i pomfritom</span>
+        <div class="menu-paired-grid" id="menuPairedList">
+          <button type="button" class="menu-paired-card" data-menu-cat="glavna" data-src="slike/bareno meso, pecurke, pomfrit.webp" data-title-key="item_bareno" data-meta-key="cat_glavna" data-title="Bareno meso sa pečurkama i pomfritom" data-meta="Glavna jela">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_glavna">Glavna jela</span>
+              <span class="menu-paired-card__title" data-i18n="item_bareno">Bareno meso sa pečurkama i pomfritom</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_bareno">Sočno meso, pečurke i hrskavi pomfrit.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/bareno meso, pecurke, pomfrit.webp" alt="Bareno meso sa pečurkama i pomfritom" loading="eager" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="glavna" data-src="slike/belo meso u belom sosu.webp" data-title-key="item_belo" data-meta-key="cat_glavna" data-title="Belo meso u belom sosu" data-meta="Glavna jela">
-            <img src="slike/belo meso u belom sosu.webp" alt="Belo meso u belom sosu" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_glavna">Glavna jela</span>
-              <span class="food-card__title" data-i18n="item_belo">Belo meso u belom sosu</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="glavna" data-src="slike/belo meso u belom sosu.webp" data-title-key="item_belo" data-meta-key="cat_glavna" data-title="Belo meso u belom sosu" data-meta="Glavna jela">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_glavna">Glavna jela</span>
+              <span class="menu-paired-card__title" data-i18n="item_belo">Belo meso u belom sosu</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_belo">Kremasti sos i mekani komadi piletine.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/belo meso u belom sosu.webp" alt="Belo meso u belom sosu" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="rostilj" data-src="slike/cevapi, kobasice.webp" data-title-key="item_cevapi" data-meta-key="cat_rostilj" data-title="Ćevapi, kobasice i kafa — kombinovani obrok" data-meta="Roštilj i doručak">
-            <img src="slike/cevapi, kobasice.webp" alt="Ćevapi, kobasice i kafa" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_rostilj">Roštilj i doručak</span>
-              <span class="food-card__title" data-i18n="item_cevapi">Ćevapi, kobasice i kafa — kombinovani obrok</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="glavna" data-src="slike/karadjordjeva i pekarski.webp" data-title-key="item_karadjordjeva" data-meta-key="cat_glavna" data-title="Karađorđeva šnicla" data-meta="Glavna jela">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_glavna">Glavna jela</span>
+              <span class="menu-paired-card__title" data-i18n="item_karadjordjeva">Karađorđeva šnicla</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_karadjordjeva">Tradicionalni specijalitet uz pekarski krompir.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/karadjordjeva i pekarski.webp" alt="Karađorđeva šnicla" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="glavna" data-src="slike/karadjordjeva i pekarski.webp" data-title-key="item_karadjordjeva" data-meta-key="cat_glavna" data-title="Karađorđeva šnicla" data-meta="Glavna jela">
-            <img src="slike/karadjordjeva i pekarski.webp" alt="Karađorđeva šnicla" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_glavna">Glavna jela</span>
-              <span class="food-card__title" data-i18n="item_karadjordjeva">Karađorđeva šnicla</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="rostilj" data-src="slike/cevapi, kobasice.webp" data-title-key="item_cevapi" data-meta-key="cat_rostilj" data-title="Ćevapi, kobasice i kafa — kombinovani obrok" data-meta="Roštilj i doručak">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_rostilj">Roštilj i doručak</span>
+              <span class="menu-paired-card__title" data-i18n="item_cevapi">Ćevapi, kobasice i kafa — kombinovani obrok</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_cevapi">Kombinovani obrok sa roštilja i jutarnja kafa.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/cevapi, kobasice.webp" alt="Ćevapi, kobasice i kafa" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="sendvici" data-src="slike/klub sendvici.webp" data-title-key="item_klub" data-meta-key="filter_sendvici" data-title="Klub sendviči" data-meta="Sendviči i salate">
-            <img src="slike/klub sendvici.webp" alt="Klub sendviči" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="filter_sendvici">Sendviči i salate</span>
-              <span class="food-card__title" data-i18n="item_klub">Klub sendviči</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="rostilj" data-src="slike/kobasice.webp" data-title-key="item_kobasice" data-meta-key="cat_rostilj" data-title="Roštiljske kobasice" data-meta="Roštilj i doručak">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_rostilj">Roštilj i doručak</span>
+              <span class="menu-paired-card__title" data-i18n="item_kobasice">Roštiljske kobasice</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_kobasice">Pečene na žaru, idealne uz utakmicu.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/kobasice.webp" alt="Roštiljske kobasice" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="rostilj" data-src="slike/kobasice.webp" data-title-key="item_kobasice" data-meta-key="cat_rostilj" data-title="Roštiljske kobasice" data-meta="Roštilj i doručak">
-            <img src="slike/kobasice.webp" alt="Roštiljske kobasice" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_rostilj">Roštilj i doručak</span>
-              <span class="food-card__title" data-i18n="item_kobasice">Roštiljske kobasice</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="pohovana" data-src="slike/pohovana piletina i pekarski krompiri.webp" data-title-key="item_poh_pekarski" data-meta-key="cat_pohovana" data-title="Pohovana piletina sa pekarskim krompirom" data-meta="Pohovana jela">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_pohovana">Pohovana jela</span>
+              <span class="menu-paired-card__title" data-i18n="item_poh_pekarski">Pohovana piletina sa pekarskim krompirom</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_poh_pekarski">Zlatna korica i domaći pekarski krompir.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/pohovana piletina i pekarski krompiri.webp" alt="Pohovana piletina sa pekarskim krompirom" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="prilozi" data-src="slike/pekarski krompiri.webp" data-title-key="item_pekarski" data-meta-key="filter_prilozi" data-title="Pekarski krompir" data-meta="Prilozi">
-            <img src="slike/pekarski krompiri.webp" alt="Pekarski krompir" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="filter_prilozi">Prilozi</span>
-              <span class="food-card__title" data-i18n="item_pekarski">Pekarski krompir</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="pohovana" data-src="slike/pohovana piletina komad i ponfrit.webp" data-title-key="item_poh_pomfrit" data-meta-key="cat_pohovana" data-title="Pohovana piletina sa pomfritom" data-meta="Pohovana jela">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_pohovana">Pohovana jela</span>
+              <span class="menu-paired-card__title" data-i18n="item_poh_pomfrit">Pohovana piletina sa pomfritom</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_poh_pomfrit">Hrskavi file uz klasični pomfrit.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/pohovana piletina komad i ponfrit.webp" alt="Pohovana piletina sa pomfritom" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="pice" data-src="slike/pivo.webp" data-title-key="item_pivo" data-meta-key="cat_drinks" data-title="Točeno pivo" data-meta="Piće">
-            <img src="slike/pivo.webp" alt="Točeno pivo" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_drinks">Piće</span>
-              <span class="food-card__title" data-i18n="item_pivo">Točeno pivo</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="pohovana" data-src="slike/pohovana piletina na tortilji debljoj.webp" data-title-key="item_poh_tortilja" data-meta-key="cat_pohovana" data-title="Pohovana piletina u debeloj tortilji" data-meta="Pohovana jela">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_pohovana">Pohovana jela</span>
+              <span class="menu-paired-card__title" data-i18n="item_poh_tortilja">Pohovana piletina u debeloj tortilji</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_poh_tortilja">Bogato punjena tortilja za brz i sit obrok.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/pohovana piletina na tortilji debljoj.webp" alt="Pohovana piletina u debeloj tortilji" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="pohovana" data-src="slike/pohovana piletina i pekarski krompiri.webp" data-title-key="item_poh_pekarski" data-meta-key="cat_pohovana" data-title="Pohovana piletina sa pekarskim krompirom" data-meta="Pohovana jela">
-            <img src="slike/pohovana piletina i pekarski krompiri.webp" alt="Pohovana piletina sa pekarskim krompirom" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_pohovana">Pohovana jela</span>
-              <span class="food-card__title" data-i18n="item_poh_pekarski">Pohovana piletina sa pekarskim krompirom</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="pohovana" data-src="slike/pohovani kackavalj.webp" data-title-key="item_poh_kackavalj" data-meta-key="cat_pohovana" data-title="Pohovani kačkavalj" data-meta="Pohovana jela">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_pohovana">Pohovana jela</span>
+              <span class="menu-paired-card__title" data-i18n="item_poh_kackavalj">Pohovani kačkavalj</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_poh_kackavalj">Topljeni sir u hrskavom pohu.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/pohovani kackavalj.webp" alt="Pohovani kačkavalj" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="pohovana" data-src="slike/pohovana piletina komad i ponfrit.webp" data-title-key="item_poh_pomfrit" data-meta-key="cat_pohovana" data-title="Pohovana piletina sa pomfritom" data-meta="Pohovana jela">
-            <img src="slike/pohovana piletina komad i ponfrit.webp" alt="Pohovana piletina sa pomfritom" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_pohovana">Pohovana jela</span>
-              <span class="food-card__title" data-i18n="item_poh_pomfrit">Pohovana piletina sa pomfritom</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="sendvici" data-src="slike/klub sendvici.webp" data-title-key="item_klub" data-meta-key="filter_sendvici" data-title="Klub sendviči" data-meta="Sendviči i salate">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="filter_sendvici">Sendviči i salate</span>
+              <span class="menu-paired-card__title" data-i18n="item_klub">Klub sendviči</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_klub">Tostirani slojevi, sveže povrće i prilog.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/klub sendvici.webp" alt="Klub sendviči" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="pohovana" data-src="slike/pohovana piletina na tortilji debljoj.webp" data-title-key="item_poh_tortilja" data-meta-key="cat_pohovana" data-title="Pohovana piletina u debeloj tortilji" data-meta="Pohovana jela">
-            <img src="slike/pohovana piletina na tortilji debljoj.webp" alt="Pohovana piletina u debeloj tortilji" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_pohovana">Pohovana jela</span>
-              <span class="food-card__title" data-i18n="item_poh_tortilja">Pohovana piletina u debeloj tortilji</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="sendvici" data-src="slike/salata, kobasice, senvic, kackavalj.webp" data-title-key="item_salata" data-meta-key="filter_sendvici" data-title="Salata sa kobasicama, sendvičima i kačkavaljem" data-meta="Sendviči i salate">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="filter_sendvici">Sendviči i salate</span>
+              <span class="menu-paired-card__title" data-i18n="item_salata">Salata sa kobasicama, sendvičima i kačkavaljem</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_salata">Bogata plata za deljenje u društvu.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/salata, kobasice, senvic, kackavalj.webp" alt="Salata sa kobasicama, sendvičima i kačkavaljem" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="pohovana" data-src="slike/pohovani kackavalj.webp" data-title-key="item_poh_kackavalj" data-meta-key="cat_pohovana" data-title="Pohovani kačkavalj" data-meta="Pohovana jela">
-            <img src="slike/pohovani kackavalj.webp" alt="Pohovani kačkavalj" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_pohovana">Pohovana jela</span>
-              <span class="food-card__title" data-i18n="item_poh_kackavalj">Pohovani kačkavalj</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="prilozi" data-src="slike/pekarski krompiri.webp" data-title-key="item_pekarski" data-meta-key="filter_prilozi" data-title="Pekarski krompir" data-meta="Prilozi">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="filter_prilozi">Prilozi</span>
+              <span class="menu-paired-card__title" data-i18n="item_pekarski">Pekarski krompir</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_pekarski">Zapečeni krompir sa začinskim biljem.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/pekarski krompiri.webp" alt="Pekarski krompir" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="sendvici" data-src="slike/salata, kobasice, senvic, kackavalj.webp" data-title-key="item_salata" data-meta-key="filter_sendvici" data-title="Salata sa kobasicama, sendvičima i kačkavaljem" data-meta="Sendviči i salate">
-            <img src="slike/salata, kobasice, senvic, kackavalj.webp" alt="Salata sa kobasicama, sendvičima i kačkavaljem" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="filter_sendvici">Sendviči i salate</span>
-              <span class="food-card__title" data-i18n="item_salata">Salata sa kobasicama, sendvičima i kačkavaljem</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="pice" data-src="slike/pivo.webp" data-title-key="item_pivo" data-meta-key="cat_drinks" data-title="Točeno pivo" data-meta="Piće">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_drinks">Piće</span>
+              <span class="menu-paired-card__title" data-i18n="item_pivo">Točeno pivo</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_pivo">Hladno točeno pivo za opušteno druženje.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/pivo.webp" alt="Točeno pivo" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="pice" data-src="slike/kafa.webp" data-title-key="item_kafa" data-meta-key="cat_drinks" data-title="Kafa" data-meta="Piće">
-            <img src="slike/kafa.webp" alt="Kafa" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_drinks">Piće</span>
-              <span class="food-card__title" data-i18n="item_kafa">Kafa</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="pice" data-src="slike/kafa.webp" data-title-key="item_kafa" data-meta-key="cat_drinks" data-title="Kafa" data-meta="Piće">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_drinks">Piće</span>
+              <span class="menu-paired-card__title" data-i18n="item_kafa">Kafa</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_kafa">Jutarnja ili popodnevna kafa na Promenadi.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/kafa.webp" alt="Kafa" loading="lazy" /></span>
           </button>
 
-          <button type="button" class="food-card" data-cat="pice" data-src="slike/sok malina.jpeg" data-title-key="item_sok" data-meta-key="cat_drinks" data-title="Sok od maline" data-meta="Piće">
-            <img src="slike/sok malina.jpeg" alt="Sok od maline" loading="lazy" />
-            <span class="food-card__overlay">
-              <span class="food-card__tag" data-i18n="cat_drinks">Piće</span>
-              <span class="food-card__title" data-i18n="item_sok">Sok od maline</span>
+          <button type="button" class="menu-paired-card" data-menu-cat="pice" data-src="slike/sok malina.jpeg" data-title-key="item_sok" data-meta-key="cat_drinks" data-title="Sok od maline" data-meta="Piće">
+            <span class="menu-paired-card__text">
+              <span class="menu-paired-card__tag" data-i18n="cat_drinks">Piće</span>
+              <span class="menu-paired-card__title" data-i18n="item_sok">Sok od maline</span>
+              <span class="menu-paired-card__desc" data-i18n="desc_sok">Voćno osveženje tokom celog dana.</span>
             </span>
+            <span class="menu-paired-card__plate"><img src="slike/sok malina.jpeg" alt="Sok od maline" loading="lazy" /></span>
           </button>
         </div>
 

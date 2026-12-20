@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="meta_title_contact">Kontakt — Sport Caffe &amp; Restaurant</title>
-  <meta name="description" content="Kontakt, radno vreme i lokacija Sport Caffe &amp; Restaurant na Promenadi u Vrnjačkoj Banji." />
+  <meta name="description" content="Kontakt, radno vreme i interaktivna mapa Sport Caffe &amp; Restaurant na Promenadi u Vrnjačkoj Banji." />
   <link rel="icon" type="image/webp" href="slike/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:ital,wght@1,700&display=swap&subset=latin-ext"
+    href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Montserrat:ital,wght@1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:ital,wght@1,700&display=swap&subset=latin-ext"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -70,13 +70,15 @@
             </figure>
           </div>
 
-          <p style="margin-top: 1.1rem;"><strong data-i18n="lbl_address">Adresa:</strong> Promenada, Vrnjačka Banja (tačan broj: nema)</p>
-          <p><strong data-i18n="lbl_phone">Telefon:</strong> <a href="tel:+381659662616">+381 65 966 2616</a></p>
-          <p><strong>Email:</strong> nema</p>
-          <p>
-            Instagram: <a href="https://www.instagram.com/sportcaffevb/" target="_blank" rel="noopener">@sportcaffevb</a> •
-            TikTok: <a href="https://www.tiktok.com/@sportcaffevb" target="_blank" rel="noopener">@sportcaffevb</a>
-          </p>
+          <div class="card contact-info-card">
+            <p><strong data-i18n="lbl_address">Adresa:</strong> Promenada, Vrnjačka Banja (tačan broj: nema)</p>
+            <p><strong data-i18n="lbl_phone">Telefon:</strong> <a href="tel:+381659662616">+381 65 966 2616</a></p>
+            <p><strong>Email:</strong> nema</p>
+            <p>
+              Instagram: <a href="https://www.instagram.com/sportcaffevb/" target="_blank" rel="noopener">@sportcaffevb</a> •
+              TikTok: <a href="https://www.tiktok.com/@sportcaffevb" target="_blank" rel="noopener">@sportcaffevb</a>
+            </p>
+          </div>
 
           <table>
             <thead>
@@ -93,11 +95,29 @@
             </tbody>
           </table>
 
-          <div class="card map-box">Mapa: nema</div>
+          <div class="map-card">
+            <div class="map-embed">
+              <iframe
+                title="Mapa — Promenada, Vrnjačka Banja"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=20.885%2C43.618%2C20.903%2C43.628&amp;layer=mapnik&amp;marker=43.6231%2C20.8942"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="map-box">
+              <span data-i18n="map_caption">Promenada, Vrnjačka Banja</span> •
+              <a
+                href="https://www.openstreetmap.org/?mlat=43.6231&amp;mlon=20.8942#map=16/43.6231/20.8942"
+                target="_blank"
+                rel="noopener"
+                data-i18n="map_open"
+              >Otvori veću mapu</a>
+            </div>
+          </div>
         </div>
 
         <form class="card form-row" id="inquiryForm">
-          <h3 class="section-title" data-i18n="form_title">Forma za upit</h3>
+          <h2 class="section-title" data-i18n="form_title">Forma za upit</h2>
           <label><span data-i18n="form_name">Ime i prezime</span><input type="text" name="name" required /></label>
           <label><span data-i18n="form_phone">Telefon</span><input type="tel" name="phone" required /></label>
           <label><span data-i18n="form_msg">Poruka</span><textarea name="message" rows="4" required></textarea></label>
