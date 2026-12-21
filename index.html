@@ -30,7 +30,6 @@
             <li><a href="index.html#o-nama" data-i18n="nav_about">O nama</a></li>
             <li><a href="meni.html" data-i18n="nav_menu">Meni</a></li>
             <li><a href="meni.html#galerija-menija" data-i18n="nav_gallery">Galerija</a></li>
-            <li><a href="index.html#video" data-i18n="nav_video">Video</a></li>
             <li><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a></li>
           </ul>
         </nav>
@@ -38,7 +37,9 @@
           <button type="button" class="lang-btn" id="btnSr" aria-pressed="true">SR</button>
           <button type="button" class="lang-btn" id="btnEn" aria-pressed="false">EN</button>
         </div>
-        <button class="burger" id="burger" type="button" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">☰</button>
+        <button class="burger" id="burger" type="button" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
+          <span class="burger__icon" aria-hidden="true">☰</span>
+        </button>
       </div>
     </div>
   </header>
@@ -98,32 +99,19 @@
             </div>
           </div>
         </div>
-        <div class="about-photos">
-          <div class="img-box about-box">
-            <img src="slike/salata, kobasice, senvic, kackavalj.webp" alt="Bašta lokala" loading="lazy" />
-          </div>
-          <div class="img-box about-box">
-            <img src="slike/sok malina.jpeg" alt="Atmosfera lokala" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- DONJA VIDEO SEKCIJA: 1 NEPREKIDNI VIDEO FRAME (ROŠTILJ) -->
-    <section id="video">
-      <div class="container">
-        <h2 class="section-title" data-i18n="video_title">Video</h2>
-        <div class="video-grid video-grid--single">
-          <figure class="video-frame video-frame--modern" data-reel>
-            <div class="video-frame__media">
-              <video autoplay muted loop playsinline preload="metadata" poster="slike/kobasice.webp" aria-label="Roštilj">
-                <source src="slike/rostilj.mp4" type="video/mp4" />
-              </video>
-              <div class="reel-controls">
-                <button type="button" class="reel-btn" data-toggle-play aria-label="Pauza ili pusti">❚❚</button>
-                <button type="button" class="reel-btn" data-toggle-mute aria-label="Zvuk">🔇</button>
-              </div>
+        <div class="about-photos">
+          <figure class="about-photo-card">
+            <div class="img-box about-box">
+              <img src="slike/salata, kobasice, senvic, kackavalj.webp" alt="Bašta lokala i ponuda na stolu" loading="lazy" />
             </div>
+            <figcaption class="about-photo-card__caption">Druženje i bogate plate u bašti na Promenadi</figcaption>
+          </figure>
+          <figure class="about-photo-card">
+            <div class="img-box about-box">
+              <img src="slike/sok malina.jpeg" alt="Atmosfera lokala i osveženje" loading="lazy" />
+            </div>
+            <figcaption class="about-photo-card__caption">Osveženje i opuštena atmosfera tokom celog dana</figcaption>
           </figure>
         </div>
       </div>
