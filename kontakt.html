@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="meta_title_contact">Kontakt — Sport Caffe &amp; Restaurant</title>
-  <meta name="description" content="Kontakt, radno vreme i interaktivna mapa Sport Caffe &amp; Restaurant na Promenadi u Vrnjačkoj Banji." />
+  <title>Kontakt — Sport Caffe &amp; Restaurant</title>
+  <meta name="description" content="Lokacija, radno vreme i kontakt — Sport Caffe &amp; Restaurant, Promenada, Vrnjačka Banja." />
   <link rel="icon" type="image/webp" href="slike/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,22 +22,21 @@
           <img src="slike/logo.webp" alt="Sport Caffe &amp; Restaurant logo" />
         </a>
       </div>
+
       <div class="nav-right">
         <nav aria-label="Glavna navigacija">
           <ul class="nav-links" id="navLinks">
-            <li><a href="index.html" data-i18n="nav_home">Početna</a></li>
-            <li><a href="index.html#o-nama" data-i18n="nav_about">O nama</a></li>
-            <li><a href="meni.html" data-i18n="nav_menu">Meni</a></li>
-            <li><a href="meni.html#galerija-menija" data-i18n="nav_gallery">Galerija</a></li>
-            <li><a href="index.html#video" data-i18n="nav_video">Video</a></li>
-            <li><a href="kontakt.html" class="active" data-i18n="nav_contact">Kontakt</a></li>
+            <li><a href="index.html">Početna</a></li>
+            <li><a href="index.html#o-nama">O nama</a></li>
+            <li><a href="meni.html">Meni</a></li>
+            <li><a href="meni.html#galerija-menija">Galerija</a></li>
+            <li><a href="kontakt.html" class="active">Kontakt</a></li>
           </ul>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Izbor jezika">
-          <button type="button" class="lang-btn" id="btnSr" aria-pressed="true">SR</button>
-          <button type="button" class="lang-btn" id="btnEn" aria-pressed="false">EN</button>
-        </div>
-        <button class="burger" id="burger" type="button" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+        <button class="burger" id="burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="navLinks">
+          <span class="burger__icon" aria-hidden="true">☰</span>
+        </button>
       </div>
     </div>
   </header>
@@ -45,85 +44,72 @@
   <main>
     <section class="page-banner">
       <div class="container">
-        <span class="eyebrow" data-i18n="contact_eyebrow">Kontakt</span>
-        <h1 class="site-title" data-i18n="contact_title">Kontakt / Lokacija</h1>
-        <p data-i18n="contact_subtitle">Pronađi nas na Promenadi u Vrnjačkoj Banji ili nam pošalji upit.</p>
+        <span class="eyebrow">Promenada • Vrnjačka Banja</span>
+        <h1 class="site-title">Kontakt</h1>
+        <p>Pronađi nas blizu Zepter Hotela na Promenadi — svrati na kafu, ručak ili utakmicu.</p>
       </div>
     </section>
 
     <section>
       <div class="container contact-grid">
-        <div>
-          <div class="contact-photos">
-            <figure class="contact-frame">
-              <div class="contact-frame__media">
-                <img src="slike/kesa.webp" alt="Pogled na Promenadu u Vrnjačkoj Banji" loading="eager" />
-              </div>
-              <figcaption class="contact-frame__caption" data-i18n="contact_photo_1">Promenada — blizina Zepter Hotela</figcaption>
-            </figure>
+        <div class="card">
+          <h2 class="section-title">Pošalji upit</h2>
+          <form class="form-row" id="contactForm">
+            <label>
+              Ime i prezime
+              <input type="text" name="name" required placeholder="Tvoje ime" />
+            </label>
+            <label>
+              Telefon ili e-mail
+              <input type="text" name="contact" required placeholder="06x ... ili ime@domen.rs" />
+            </label>
+            <label>
+              Poruka
+              <textarea name="message" rows="4" required placeholder="Rezervacija stola, pitanje o meniju ili utakmicama..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Pošalji poruku</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
 
-            <figure class="contact-frame">
-              <div class="contact-frame__media">
-                <img src="slike/lokal.webp" alt="Pet-friendly bašta lokala" loading="lazy" />
-              </div>
-              <figcaption class="contact-frame__caption" data-i18n="contact_photo_2">Pet-friendly bašta za goste i ljubimce</figcaption>
-            </figure>
-          </div>
-
-          <div class="card contact-info-card">
-            <p><strong data-i18n="lbl_address">Adresa:</strong> Promenada, Vrnjačka Banja (tačan broj: nema)</p>
-            <p><strong data-i18n="lbl_phone">Telefon:</strong> <a href="tel:+381659662616">+381 65 966 2616</a></p>
-            <p><strong>Email:</strong> nema</p>
-            <p>
-              Instagram: <a href="https://www.instagram.com/sportcaffevb/" target="_blank" rel="noopener">@sportcaffevb</a> •
-              TikTok: <a href="https://www.tiktok.com/@sportcaffevb" target="_blank" rel="noopener">@sportcaffevb</a>
-            </p>
-          </div>
-
+        <div class="card">
+          <h2 class="section-title">Radno vreme i lokacija</h2>
           <table>
-            <thead>
-              <tr>
-                <th data-i18n="tbl_day">Dan</th>
-                <th data-i18n="tbl_hours">Radno vreme</th>
-              </tr>
-            </thead>
             <tbody>
               <tr>
-                <td data-i18n="days_mon_sun">Pon – Ned</td>
-                <td>08:00 – 24:00</td>
+                <td><strong>Lokacija</strong></td>
+                <td>Promenada, Vrnjačka Banja</td>
+              </tr>
+              <tr>
+                <td><strong>Ponedeljak – Nedelja</strong></td>
+                <td>08:00 – 00:00</td>
+              </tr>
+              <tr>
+                <td><strong>Instagram</strong></td>
+                <td><a href="https://www.instagram.com/sportcaffevb/" target="_blank" rel="noopener">@sportcaffevb</a></td>
+              </tr>
+              <tr>
+                <td><strong>TikTok</strong></td>
+                <td><a href="https://www.tiktok.com/@sportcaffevb" target="_blank" rel="noopener">@sportcaffevb</a></td>
               </tr>
             </tbody>
           </table>
 
-          <div class="map-card">
-            <div class="map-embed">
-              <iframe
-                title="Mapa — Promenada, Vrnjačka Banja"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=20.885%2C43.618%2C20.903%2C43.628&amp;layer=mapnik&amp;marker=43.6231%2C20.8942"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
-            <div class="map-box">
-              <span data-i18n="map_caption">Promenada, Vrnjačka Banja</span> •
-              <a
-                href="https://www.openstreetmap.org/?mlat=43.6231&amp;mlon=20.8942#map=16/43.6231/20.8942"
-                target="_blank"
-                rel="noopener"
-                data-i18n="map_open"
-              >Otvori veću mapu</a>
-            </div>
+          <div class="contact-photos" style="margin-top: 1rem;">
+            <figure class="contact-frame">
+              <div class="contact-frame__media">
+                <img src="slike/salata, kobasice, senvic, kackavalj.webp" alt="Ponuda u bašti" loading="lazy" />
+              </div>
+              <figcaption class="contact-frame__caption">Bašta pet-friendly</figcaption>
+            </figure>
+            <figure class="contact-frame">
+              <div class="contact-frame__media">
+                <img src="slike/kafa.webp" alt="Kafa na Promenadi" loading="lazy" />
+              </div>
+              <figcaption class="contact-frame__caption">Kafa i druženje</figcaption>
+            </figure>
           </div>
         </div>
-
-        <form class="card form-row" id="inquiryForm">
-          <h2 class="section-title" data-i18n="form_title">Forma za upit</h2>
-          <label><span data-i18n="form_name">Ime i prezime</span><input type="text" name="name" required /></label>
-          <label><span data-i18n="form_phone">Telefon</span><input type="tel" name="phone" required /></label>
-          <label><span data-i18n="form_msg">Poruka</span><textarea name="message" rows="4" required></textarea></label>
-          <button class="btn btn-primary" type="submit" data-i18n="form_submit">Pošalji upit</button>
-          <p id="formStatus" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
   </main>
@@ -131,8 +117,10 @@
   <footer>
     <div class="container footer-grid">
       <div class="brand-group">
-        <span class="profile-avatar-slot"><img src="slike/logo.webp" alt="Sport Caffe &amp; Restaurant logo" loading="lazy" /></span>
-        <p data-i18n="footer_desc">Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije</p>
+        <span class="profile-avatar-slot">
+          <img src="slike/logo.webp" alt="Sport Caffe &amp; Restaurant logo" loading="lazy" />
+        </span>
+        <p>Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije</p>
       </div>
       <div>
         <a href="https://www.instagram.com/sportcaffevb/" target="_blank" rel="noopener">Instagram</a> •
