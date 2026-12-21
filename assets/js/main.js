@@ -1,8 +1,6 @@
 const TRANSLATIONS = {
   sr: {
-    meta_title_home: "Sport Caffe & Restaurant — Vrnjačka Banja",
     meta_title_menu: "Meni — Sport Caffe & Restaurant",
-    meta_title_contact: "Kontakt — Sport Caffe & Restaurant",
     nav_home: "Početna",
     nav_about: "O nama",
     nav_menu: "Meni",
@@ -12,9 +10,11 @@ const TRANSLATIONS = {
     footer_desc: "Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije",
     menu_eyebrow: "Sport Caffe & Restaurant",
     menu_title: "Meni / Ponuda",
-    menu_subtitle: "Tekstualni meni i fotografije spojeni u jedan pregled — klikni na stavku za uvećanje.",
-    menu_groups_eyebrow: "Ponuda po grupama",
-    filter_all: "Sve (15)",
+    menu_subtitle: "Filtriraj kategorije menija, a ispod su razdvojene galerija i video snimci.",
+    menu_groups_eyebrow: "Kategorije",
+    gallery_eyebrow: "Ponuda na tanjiru",
+    gallery_title: "Galerija hrane i pića",
+    filter_all: "Sve",
     filter_sendvici: "Sendviči i salate",
     filter_prilozi: "Prilozi",
     cat_glavna: "Glavna jela",
@@ -53,9 +53,7 @@ const TRANSLATIONS = {
     desc_sok: "Voćno osveženje tokom celog dana."
   },
   en: {
-    meta_title_home: "Sport Caffe & Restaurant — Vrnjačka Banja",
     meta_title_menu: "Menu — Sport Caffe & Restaurant",
-    meta_title_contact: "Contact — Sport Caffe & Restaurant",
     nav_home: "Home",
     nav_about: "About",
     nav_menu: "Menu",
@@ -65,9 +63,11 @@ const TRANSLATIONS = {
     footer_desc: "Promenade, Vrnjačka Banja • Pet-friendly • Live screenings",
     menu_eyebrow: "Sport Caffe & Restaurant",
     menu_title: "Menu / Offer",
-    menu_subtitle: "Text menu and photos combined in one view — click any item to enlarge.",
-    menu_groups_eyebrow: "Offer by category",
-    filter_all: "All (15)",
+    menu_subtitle: "Filter menu categories, with the gallery and video sections separated below.",
+    menu_groups_eyebrow: "Categories",
+    gallery_eyebrow: "On the plate",
+    gallery_title: "Food & drink gallery",
+    filter_all: "All",
     filter_sendvici: "Sandwiches & salads",
     filter_prilozi: "Sides",
     cat_glavna: "Main courses",
@@ -108,7 +108,6 @@ const TRANSLATIONS = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  // SR / EN prevod
   const btnSr = document.getElementById("btnSr");
   const btnEn = document.getElementById("btnEn");
   let currentLang = localStorage.getItem("sportcaffe_lang") || "sr";
@@ -132,18 +131,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   btnSr?.addEventListener("click", () => applyLanguage("sr"));
   btnEn?.addEventListener("click", () => applyLanguage("en"));
-  applyLanguage(currentLang);
 
-  // Mobilni meni
   const burger = document.getElementById("burger");
   const navLinks = document.getElementById("navLinks");
-
   if (burger && navLinks) {
     burger.addEventListener("click", () => {
       const open = navLinks.classList.toggle("is-open");
       burger.setAttribute("aria-expanded", String(open));
     });
-
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("is-open");
@@ -152,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Video kontrole
   document.querySelectorAll("[data-reel]").forEach((frame) => {
     const video = frame.querySelector("video");
     const playBtn = frame.querySelector("[data-toggle-play]");
@@ -175,91 +169,80 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Filtriranje / sortiranje kategorija menija
-  const menuFilterButtons = Array.from(document.querySelectorAll(".filter-btn[data-menu-filter]"));
-  const pairedCards = Array.from(document.querySelectorAll(".menu-paired-card[data-menu-cat]"));
-  const menuGrid = document.getElementById("menuPairedList");
+  const filterButtons = Array.from(document.querySelectorAll(".category-pill[data-menu-filter]"));
+  const catalogCards = Array.from(document.querySelectorAll(".catalog-card[data-menu-cat]"));
 
-  const applyMenuFilter = (filter) => {
+  const applyFilter = (filter) => {
     const normalized = (filter || "all").trim();
-
-    menuFilterButtons.forEach((btn) => {
-      const active = btn.dataset.menuFilter === normalized;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
+    filterButtons.forEach((btn) => {
+      const isActive = btn.dataset.menuFilter === normalized;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
     });
 
-    // Prvo prikaži traženu kategoriju (ili sve), ostale sakrij
-    pairedCards.forEach((card) => {
-      const cat = (card.dataset.menuCat || "").trim();
-      const match = normalized === "all" || cat === normalized;
-      card.hidden = !match;
-      card.style.display = match ? "" : "none";
+    catalogCards.forEach((card) => {
+      const matches = normalized === "all" || card.dataset.menuCat === normalized;
+      card.hidden = !matches;
     });
-
-    if (menuGrid && normalized === "all") {
-      // Vrati prirodni redosled po kategorijama kad je izabrano "Sve"
-      const order = ["glavna", "rostilj", "pohovana", "sendvici", "prilozi", "pice"];
-      const sorted = [...pairedCards].sort(
-        (a, b) => order.indexOf(a.dataset.menuCat) - order.indexOf(b.dataset.menuCat)
-      );
-      sorted.forEach((card) => menuGrid.appendChild(card));
-    }
   };
 
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest(".filter-btn[data-menu-filter]");
-    if (!btn) return;
-    applyMenuFilter(btn.dataset.menuFilter);
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => applyFilter(btn.dataset.menuFilter));
   });
 
-  const initialFilter =
-    menuFilterButtons.find((b) => b.classList.contains("is-active"))?.dataset.menuFilter || "all";
-  applyMenuFilter(initialFilter);
-
-  // Lightbox
   const lightbox = document.getElementById("menuLightbox");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxTitle = document.getElementById("lightboxTitle");
   const lightboxTag = document.getElementById("lightboxTag");
+  const lightboxDesc = document.getElementById("lightboxDesc");
   const lightboxClose = document.getElementById("lightboxClose");
 
-  if (lightbox && lightboxImg && lightboxTitle && pairedCards.length) {
-    const closeLightbox = () => {
-      lightbox.hidden = true;
+  const getItemData = (el) => {
+    const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.sr;
+    const title = (el.dataset.titleKey && dict[el.dataset.titleKey]) || el.dataset.title || "";
+    const meta = (el.dataset.metaKey && dict[el.dataset.metaKey]) || el.dataset.meta || "";
+    const desc = (el.dataset.descKey && dict[el.dataset.descKey]) || "";
+    const src = el.dataset.src || el.querySelector("img")?.getAttribute("src") || "";
+    return { src, title, meta, desc };
+  };
+
+  const openLightbox = (data) => {
+    if (!lightbox || !lightboxImg || !lightboxTitle || !data) return;
+    lightboxImg.src = data.src;
+    lightboxImg.alt = data.title;
+    lightboxTitle.textContent = data.title;
+    if (lightboxTag) {
+      lightboxTag.textContent = data.meta;
+      lightboxTag.hidden = !data.meta;
+    }
+    if (lightboxDesc) {
+      lightboxDesc.textContent = data.desc;
+      lightboxDesc.hidden = !data.desc;
+    }
+    lightbox.hidden = false;
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    if (lightboxImg) {
       lightboxImg.src = "";
       lightboxImg.alt = "";
-      lightboxTitle.textContent = "";
-      if (lightboxTag) {
-        lightboxTag.textContent = "";
-        lightboxTag.hidden = true;
-      }
-    };
+    }
+  };
 
-    pairedCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.sr;
-        const src = card.dataset.src || card.querySelector("img")?.getAttribute("src") || "";
-        const title = (card.dataset.titleKey && dict[card.dataset.titleKey]) || card.dataset.title || "";
-        const meta = (card.dataset.metaKey && dict[card.dataset.metaKey]) || card.dataset.meta || "";
+  document.querySelectorAll(".catalog-card, .gallery-tile").forEach((el) => {
+    el.addEventListener("click", () => openLightbox(getItemData(el)));
+  });
 
-        lightboxImg.src = src;
-        lightboxImg.alt = title;
-        lightboxTitle.textContent = title;
-        if (lightboxTag) {
-          lightboxTag.textContent = meta;
-          lightboxTag.hidden = !meta;
-        }
-        lightbox.hidden = false;
-      });
-    });
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
+  });
 
-    lightboxClose?.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-    });
-  }
+  applyLanguage(currentLang);
+  applyFilter("all");
 });
