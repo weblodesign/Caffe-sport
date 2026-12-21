@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sport Caffe &amp; Restaurant — Vrnjačka Banja</title>
-  <meta name="description" content="Sport Caffe &amp; Restaurant na Promenadi u Vrnjačkoj Banji. Sportske projekcije, pet-friendly bašta, kafa i opuštena atmosfera." />
+  <title data-i18n="meta.homeTitle">Sport Caffe &amp; Restaurant — Vrnjačka Banja</title>
+  <meta name="description" content="Sport Caffe &amp; Restaurant na Promenadi u Vrnjačkoj Banji. Sportske projekcije, pet-friendly bašta, kafa i opuštena atmosfera." data-i18n-attr="content:meta.homeDesc" />
   <link rel="icon" type="image/webp" href="slike/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,29 +12,34 @@
     href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Montserrat:ital,wght@1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:ital,wght@1,700&display=swap&subset=latin-ext"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-wrap">
       <div class="brand-group">
-        <a href="index.html" class="profile-avatar-slot" aria-label="Početna">
+        <a href="index.html" class="profile-avatar-slot" aria-label="Početna" data-i18n-attr="aria-label:nav.home">
           <img src="slike/logo.webp" alt="Sport Caffe &amp; Restaurant logo" />
         </a>
       </div>
 
       <div class="nav-right">
-        <nav aria-label="Glavna navigacija">
+        <nav aria-label="Glavna navigacija" data-i18n-attr="aria-label:nav.aria">
           <ul class="nav-links" id="navLinks">
-            <li><a href="index.html" class="active">Početna</a></li>
-            <li><a href="index.html#o-nama">O nama</a></li>
-            <li><a href="meni.html">Meni</a></li>
-            <li><a href="meni.html#galerija-menija">Galerija</a></li>
-            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="index.html" class="active" data-i18n="nav.home">Početna</a></li>
+            <li><a href="index.html#o-nama" data-i18n="nav.about">O nama</a></li>
+            <li><a href="meni.html" data-i18n="nav.menu">Meni</a></li>
+            <li><a href="meni.html#galerija-menija" data-i18n="nav.gallery">Galerija</a></li>
+            <li><a href="kontakt.html" data-i18n="nav.contact">Kontakt</a></li>
           </ul>
         </nav>
 
-        <button class="burger" id="burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="navLinks">
+        <div class="lang-switch" role="group" aria-label="Izbor jezika">
+          <button type="button" class="lang-btn is-active" data-lang="sr">SR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="burger" id="burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="navLinks" data-i18n-attr="aria-label:nav.openMenu">
           <span class="burger__icon" aria-hidden="true">☰</span>
         </button>
       </div>
@@ -45,15 +50,15 @@
     <section class="hero" id="pocetna">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Vrnjačka Banja • Promenada • Pet-Friendly</span>
+          <span class="eyebrow" data-i18n="home.eyebrow">Vrnjačka Banja • Promenada • Pet-Friendly</span>
           <h1 class="site-title">Sport Caffe &amp; Restaurant</h1>
-          <p>
+          <p data-i18n="home.lead">
             Tvoj sportski kutak na Promenadi u Vrnjačkoj Banji, blizu Zepter Hotela — sportske projekcije,
             opuštena bašta i dobrodošlica za tebe i tvog psa.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="meni.html">Pogledaj meni</a>
-            <a class="btn btn-ghost" href="kontakt.html">Kontaktiraj nas</a>
+            <a class="btn btn-primary" href="meni.html" data-i18n="home.ctaMenu">Pogledaj meni</a>
+            <a class="btn btn-ghost" href="kontakt.html" data-i18n="home.ctaContact">Kontaktiraj nas</a>
           </div>
         </div>
 
@@ -73,42 +78,42 @@
 
     <section id="o-nama">
       <div class="container two-col">
-        <div>
-          <span class="eyebrow">Atmosfera</span>
-          <h2 class="section-title">O nama</h2>
-          <p class="section-lead">
+        <div class="reveal">
+          <span class="eyebrow" data-i18n="about.eyebrow">Atmosfera</span>
+          <h2 class="section-title" data-i18n="about.title">O nama</h2>
+          <p class="section-lead" data-i18n="about.lead">
             Na samoj Promenadi u Vrnjačkoj Banji spajamo jutarnju kafu, opušten ručak i večernje utakmice.
             Kao jedan od retkih pet-friendly lokala u banji, kod nas su psi uvek dobrodošli.
           </p>
           <div class="values">
-            <div class="card">
-              <strong>Sportske projekcije</strong>
-              <p>Praćenje utakmica i turnira u društvu.</p>
+            <div class="card reveal" data-reveal-delay="60">
+              <strong data-i18n="about.v1Title">Sportske projekcije</strong>
+              <p data-i18n="about.v1Desc">Praćenje utakmica i turnira u društvu.</p>
             </div>
-            <div class="card">
-              <strong>Pet-friendly</strong>
-              <p>Ljubimci su dobrodošli u bašti i lokalu.</p>
+            <div class="card reveal" data-reveal-delay="120">
+              <strong data-i18n="about.v2Title">Pet-friendly</strong>
+              <p data-i18n="about.v2Desc">Ljubimci su dobrodošli u bašti i lokalu.</p>
             </div>
-            <div class="card">
-              <strong>Promenada</strong>
-              <p>Blizu Zepter Hotela i sportskih terena.</p>
+            <div class="card reveal" data-reveal-delay="180">
+              <strong data-i18n="about.v3Title">Promenada</strong>
+              <p data-i18n="about.v3Desc">Blizu Zepter Hotela i sportskih terena.</p>
             </div>
           </div>
         </div>
 
         <div class="about-photos">
-          <figure class="about-photo-card">
+          <figure class="about-photo-card reveal" data-reveal-delay="80">
             <div class="img-box about-box">
               <img src="slike/salata, kobasice, senvic, kackavalj.webp" alt="Bašta lokala i ponuda na stolu" loading="lazy" />
             </div>
-            <figcaption class="about-photo-card__caption">Druženje i bogate plate u bašti na Promenadi</figcaption>
+            <figcaption class="about-photo-card__caption" data-i18n="about.cap1">Druženje i bogate plate u bašti na Promenadi</figcaption>
           </figure>
 
-          <figure class="about-photo-card">
+          <figure class="about-photo-card reveal" data-reveal-delay="160">
             <div class="img-box about-box">
               <img src="slike/sok malina.jpeg" alt="Atmosfera lokala i osveženje" loading="lazy" />
             </div>
-            <figcaption class="about-photo-card__caption">Osveženje i opuštena atmosfera tokom celog dana</figcaption>
+            <figcaption class="about-photo-card__caption" data-i18n="about.cap2">Osveženje i opuštena atmosfera tokom celog dana</figcaption>
           </figure>
         </div>
       </div>
@@ -116,20 +121,22 @@
 
     <section id="recenzije">
       <div class="container">
-        <span class="eyebrow">Utisci gostiju</span>
-        <h2 class="section-title">Recenzije</h2>
+        <div class="reveal">
+          <span class="eyebrow" data-i18n="reviews.eyebrow">Utisci gostiju</span>
+          <h2 class="section-title" data-i18n="reviews.title">Recenzije</h2>
+        </div>
         <div class="reviews-grid">
-          <article class="card">
+          <article class="card reveal" data-reveal-delay="60">
             <div class="stars" aria-label="5 od 5 zvezdica">★★★★★</div>
-            <p>Odlična lokacija na Promenadi, prijatna bašta i uvek opuštena ekipa.</p>
+            <p data-i18n="reviews.r1">Odlična lokacija na Promenadi, prijatna bašta i uvek opuštena ekipa.</p>
           </article>
-          <article class="card">
+          <article class="card reveal" data-reveal-delay="120">
             <div class="stars" aria-label="5 od 5 zvezdica">★★★★★</div>
-            <p>Super mesto za utakmice, hladno piće i konkretne porcije.</p>
+            <p data-i18n="reviews.r2">Super mesto za utakmice, hladno piće i konkretne porcije.</p>
           </article>
-          <article class="card">
+          <article class="card reveal" data-reveal-delay="180">
             <div class="stars" aria-label="5 od 5 zvezdica">★★★★★</div>
-            <p>Retko dobar pet-friendly kutak u banji gde se lepo sedi i sa psom.</p>
+            <p data-i18n="reviews.r3">Retko dobar pet-friendly kutak u banji gde se lepo sedi i sa psom.</p>
           </article>
         </div>
       </div>
@@ -142,7 +149,7 @@
         <span class="profile-avatar-slot">
           <img src="slike/logo.webp" alt="Sport Caffe &amp; Restaurant logo" loading="lazy" />
         </span>
-        <p>Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije</p>
+        <p data-i18n="footer.text">Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije</p>
       </div>
       <div>
         <a href="https://www.instagram.com/sportcaffevb/" target="_blank" rel="noopener">Instagram</a> •
@@ -151,6 +158,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="main.js" defer></script>
 </body>
 </html>
