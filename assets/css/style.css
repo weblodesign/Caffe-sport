@@ -11,6 +11,7 @@
   --border: rgba(255, 255, 255, 0.11);
   --radius: clamp(16px, 2.2vw, 22px);
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
+  --header-h: clamp(62px, 8.5vw, 76px);
 }
 
 *,
@@ -48,7 +49,7 @@ a {
 }
 
 .container {
-  width: min(1180px, calc(100% - clamp(1rem, 4vw, 2.4rem)));
+  width: min(1180px, calc(100% - clamp(0.9rem, 4vw, 2.4rem)));
   margin-inline: auto;
 }
 
@@ -66,8 +67,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  min-height: clamp(64px, 9vw, 76px);
+  gap: clamp(0.45rem, 2vw, 0.9rem);
+  min-height: var(--header-h);
 }
 
 .brand-group {
@@ -99,7 +100,7 @@ a {
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: clamp(0.4rem, 1.8vw, 0.85rem);
   min-width: 0;
 }
 
@@ -139,8 +140,8 @@ a {
   background: transparent;
   color: var(--muted);
   font-weight: 700;
-  font-size: 0.76rem;
-  padding: 0.34rem 0.65rem;
+  font-size: clamp(0.72rem, 1.5vw, 0.78rem);
+  padding: clamp(0.28rem, 0.8vw, 0.36rem) clamp(0.5rem, 1.5vw, 0.68rem);
   border-radius: 999px;
   cursor: pointer;
 }
@@ -153,41 +154,52 @@ a {
 .burger {
   display: none;
   place-items: center;
+  align-content: center;
+  justify-content: center;
+  padding: 0;
   border: 1px solid var(--gold-soft);
   background: var(--surface);
   color: var(--gold-bright);
-  width: 42px;
-  height: 42px;
+  width: clamp(38px, 10vw, 44px);
+  height: clamp(38px, 10vw, 44px);
   border-radius: 12px;
-  font-size: 1.25rem;
-  line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
 }
 
+.burger__icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.2rem;
+  line-height: 1;
+  transform: translateY(-0.5px);
+}
+
 .eyebrow {
   display: inline-block;
-  font-size: 0.73rem;
+  font-size: clamp(0.68rem, 1.6vw, 0.74rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-bright);
   font-weight: 700;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.38rem;
 }
 
 .site-title {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.5rem;
   font-family: "Montserrat", "Rubik", sans-serif;
   font-style: italic;
   font-weight: 800;
-  font-size: clamp(1.9rem, 5.4vw, 3.3rem);
-  line-height: 1.05;
+  font-size: clamp(1.6rem, 4.8vw, 2.75rem);
+  line-height: 1.06;
   letter-spacing: -0.015em;
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.4rem, 3.2vw, 2.05rem);
+  font-size: clamp(1.32rem, 3.8vw, 2.05rem);
   line-height: 1.18;
   letter-spacing: -0.01em;
 }
@@ -195,7 +207,7 @@ a {
 .section-lead {
   margin: 0.4rem 0 0;
   color: var(--muted);
-  font-size: clamp(0.92rem, 1.8vw, 1rem);
+  font-size: clamp(0.88rem, 2.2vw, 1rem);
   max-width: 56ch;
 }
 
@@ -203,10 +215,10 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.78rem 1.35rem;
+  padding: clamp(0.62rem, 1.8vw, 0.74rem) clamp(1rem, 2.8vw, 1.3rem);
   border-radius: 999px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: clamp(0.82rem, 2vw, 0.9rem);
   border: 1px solid transparent;
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -223,33 +235,36 @@ a {
 }
 
 .btn-ghost {
-  background: rgba(11, 12, 15, 0.55);
+  background: rgba(11, 12, 15, 0.62);
   border-color: var(--gold-soft);
   color: var(--text);
 }
 
 .food-banner {
-  padding: clamp(1.4rem, 3.8vw, 2.5rem) 0 clamp(0.8rem, 2vw, 1.4rem);
+  padding: clamp(0.9rem, 3vw, 1.8rem) 0 clamp(0.5rem, 1.6vw, 1rem);
 }
 
 .food-banner__card {
   position: relative;
-  border-radius: calc(var(--radius) + 4px);
+  border-radius: calc(var(--radius) + 2px);
   overflow: hidden;
   border: 1px solid var(--gold-soft);
   background: var(--surface);
-  box-shadow: var(--shadow), 0 0 36px rgba(232, 155, 45, 0.16);
-  min-height: clamp(270px, 44vw, 440px);
+  box-shadow: var(--shadow), 0 0 32px rgba(232, 155, 45, 0.14);
+  min-height: clamp(185px, 28vw, 290px);
+  max-height: clamp(205px, 34svh, 310px);
   display: grid;
-  align-items: end;
+  align-items: center;
 }
 
-.food-banner__img {
+.food-banner__img,
+.food-banner__video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: brightness(0.72) saturate(1.05);
 }
 
 .food-banner__card::after {
@@ -258,35 +273,35 @@ a {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(11, 12, 15, 0.93) 0%,
-    rgba(11, 12, 15, 0.74) 54%,
-    rgba(11, 12, 15, 0.3) 100%
+    rgba(11, 12, 15, 0.94) 0%,
+    rgba(11, 12, 15, 0.78) 56%,
+    rgba(11, 12, 15, 0.45) 100%
   );
 }
 
 .food-banner__content {
   position: relative;
   z-index: 2;
-  padding: clamp(1.35rem, 4vw, 2.6rem);
-  max-width: 58ch;
+  padding: clamp(1.05rem, 3.2vw, 2rem);
+  max-width: 56ch;
 }
 
 .food-banner__content p {
   margin: 0;
   color: var(--muted);
-  font-size: clamp(0.96rem, 1.9vw, 1.06rem);
-  line-height: 1.58;
+  font-size: clamp(0.86rem, 2vw, 0.98rem);
+  line-height: 1.5;
 }
 
 .menu-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
+  gap: 0.65rem;
+  margin-top: clamp(0.8rem, 2.2vw, 1.05rem);
 }
 
 .catalog-section {
-  padding: clamp(1.6rem, 4.5vw, 3.2rem) 0 clamp(2.8rem, 6vw, 4.5rem);
+  padding: clamp(1.3rem, 4vw, 2.8rem) 0 clamp(2.4rem, 6vw, 4.5rem);
 }
 
 .catalog-head {
@@ -294,76 +309,13 @@ a {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.15rem;
-}
-
-.category-strip {
-  display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  padding: 0.2rem 0.1rem 0.85rem;
-  margin-bottom: 1.55rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold-soft) transparent;
-}
-
-.category-pill {
-  flex: 0 0 auto;
-  display: grid;
-  justify-items: center;
-  gap: 0.45rem;
-  padding: 0.65rem 0.78rem;
-  min-width: 98px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
-
-.category-pill:hover {
-  transform: translateY(-2px);
-  border-color: var(--gold-soft);
-  color: var(--text);
-}
-
-.category-pill.is-active {
-  border-color: var(--gold-bright);
-  background: linear-gradient(180deg, rgba(232, 155, 45, 0.2), rgba(20, 22, 28, 0.96));
-  color: var(--text);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), 0 0 18px rgba(232, 155, 45, 0.2);
-}
-
-.category-pill__thumb {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid var(--gold-soft);
-  background: var(--surface-2);
-}
-
-.category-pill__thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.category-pill__label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  white-space: nowrap;
+  margin-bottom: clamp(1rem, 2.5vw, 1.35rem);
 }
 
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.05rem;
-}
-
-.catalog-card[hidden] {
-  display: none !important;
+  gap: clamp(0.75rem, 2vw, 1.1rem);
 }
 
 .catalog-card {
@@ -392,8 +344,8 @@ a {
 .catalog-card__content {
   display: grid;
   align-content: start;
-  gap: 0.42rem;
-  padding: 1.15rem 1.25rem;
+  gap: 0.4rem;
+  padding: clamp(0.92rem, 2.4vw, 1.25rem);
 }
 
 .catalog-card__meta {
@@ -405,15 +357,15 @@ a {
 }
 
 .catalog-card__title {
-  font-size: 1.04rem;
+  font-size: clamp(0.98rem, 2.2vw, 1.06rem);
   font-weight: 700;
   line-height: 1.3;
   color: var(--text);
 }
 
 .catalog-card__desc {
-  font-size: 0.87rem;
-  line-height: 1.48;
+  font-size: clamp(0.84rem, 1.9vw, 0.89rem);
+  line-height: 1.46;
   color: var(--muted);
 }
 
@@ -421,25 +373,25 @@ a {
   border: 0;
   height: 1px;
   background: var(--border);
-  margin: clamp(2.4rem, 5.2vw, 3.4rem) 0;
+  margin: clamp(2rem, 5vw, 3.4rem) 0;
 }
 
 .menu-gallery-block .section-lead,
 .menu-video-block .section-lead {
-  margin-bottom: 1.2rem;
+  margin-bottom: clamp(0.95rem, 2.5vw, 1.25rem);
 }
 
 .food-gallery-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: clamp(0.55rem, 1.8vw, 0.9rem);
 }
 
 .gallery-tile {
   position: relative;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: clamp(12px, 2vw, 16px);
   overflow: hidden;
   background: var(--surface);
   aspect-ratio: 1 / 1;
@@ -464,10 +416,10 @@ a {
 .gallery-tile__caption {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 1.5rem 0.72rem 0.68rem;
-  font-size: 0.79rem;
+  padding: 1.4rem 0.65rem 0.62rem;
+  font-size: clamp(0.72rem, 1.8vw, 0.8rem);
   font-weight: 600;
-  line-height: 1.26;
+  line-height: 1.24;
   color: var(--text);
   background: linear-gradient(180deg, rgba(11, 12, 15, 0) 0%, rgba(11, 12, 15, 0.94) 100%);
 }
@@ -476,7 +428,7 @@ a {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 250px));
   justify-content: center;
-  gap: 1.05rem;
+  gap: clamp(0.5rem, 2vw, 1.1rem);
 }
 
 .video-frame {
@@ -496,8 +448,8 @@ a {
     0 14px 32px rgba(0, 0, 0, 0.58),
     0 0 26px var(--gold-glow);
   aspect-ratio: 9 / 16;
-  width: min(100%, clamp(175px, 28vw, 250px));
-  max-height: clamp(270px, 44svh, 390px);
+  width: min(100%, clamp(110px, 28vw, 250px));
+  max-height: clamp(190px, 44svh, 390px);
   margin-inline: auto;
 }
 
@@ -525,21 +477,25 @@ a {
 
 .reel-controls {
   position: absolute;
-  right: 0.55rem;
-  bottom: 0.55rem;
+  right: 0.45rem;
+  bottom: 0.45rem;
   display: flex;
-  gap: 0.35rem;
+  gap: 0.3rem;
   z-index: 4;
 }
 
 .reel-btn {
-  width: 32px;
-  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: clamp(24px, 6.5vw, 32px);
+  height: clamp(24px, 6.5vw, 32px);
   border-radius: 999px;
   border: 1px solid rgba(255, 190, 79, 0.48);
-  background: rgba(11, 12, 15, 0.82);
+  background: rgba(11, 12, 15, 0.84);
   color: var(--gold-bright);
-  font-size: 0.8rem;
+  font-size: clamp(0.66rem, 1.8vw, 0.8rem);
+  line-height: 1;
   cursor: pointer;
   backdrop-filter: blur(8px);
 }
@@ -551,7 +507,7 @@ a {
   background: rgba(0, 0, 0, 0.9);
   display: grid;
   place-items: center;
-  padding: 0.85rem;
+  padding: clamp(0.65rem, 3vw, 1.25rem);
 }
 
 .lightbox[hidden] {
@@ -565,13 +521,13 @@ a {
   background: var(--surface);
   border: 1px solid var(--gold-soft);
   border-radius: var(--radius);
-  padding: clamp(0.75rem, 2vw, 1.1rem);
+  padding: clamp(0.65rem, 2.5vw, 1.15rem);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(232, 155, 45, 0.2);
 }
 
 .lightbox__panel img {
   width: 100%;
-  max-height: 68svh;
+  max-height: 66svh;
   object-fit: contain;
   border-radius: 12px;
   background: #090a0d;
@@ -580,7 +536,7 @@ a {
 .lightbox__meta {
   display: grid;
   gap: 0.3rem;
-  padding: 0.85rem 0.25rem 0.15rem;
+  padding: 0.8rem 0.25rem 0.15rem;
 }
 
 .lightbox__tag {
@@ -593,20 +549,23 @@ a {
 
 .lightbox__title {
   margin: 0;
-  font-size: clamp(1rem, 2.4vw, 1.32rem);
+  font-size: clamp(1rem, 3vw, 1.32rem);
   font-weight: 700;
 }
 
 .lightbox__desc {
   margin: 0;
   color: var(--muted);
-  font-size: 0.94rem;
+  font-size: clamp(0.88rem, 2.2vw, 0.96rem);
 }
 
 .lightbox__close {
   position: absolute;
   top: 0.65rem;
   right: 0.65rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -614,14 +573,15 @@ a {
   background: rgba(0, 0, 0, 0.78);
   color: #fff;
   font-size: 1.1rem;
+  line-height: 1;
   cursor: pointer;
 }
 
 footer {
   border-top: 1px solid var(--border);
-  padding: clamp(1.5rem, 4vw, 2.1rem) 0;
+  padding: clamp(1.35rem, 4vw, 2.1rem) 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: clamp(0.82rem, 2.1vw, 0.92rem);
 }
 
 .footer-grid {
@@ -629,7 +589,7 @@ footer {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
+  gap: 0.85rem;
 }
 
 @media (max-width: 980px) {
@@ -648,7 +608,7 @@ footer {
   .nav-links {
     display: none;
     position: fixed;
-    top: 64px;
+    top: var(--header-h);
     left: 0;
     right: 0;
     background: rgba(11, 12, 15, 0.98);
@@ -672,42 +632,39 @@ footer {
 }
 
 @media (max-width: 640px) {
+  .food-banner__card {
+    min-height: 175px;
+    max-height: 225px;
+    align-items: flex-end;
+  }
+
   .food-banner__card::after {
     background: linear-gradient(
       180deg,
       rgba(11, 12, 15, 0.35) 0%,
-      rgba(11, 12, 15, 0.86) 65%,
+      rgba(11, 12, 15, 0.86) 58%,
       rgba(11, 12, 15, 0.96) 100%
     );
   }
 
-  .catalog-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+  .menu-hero__actions .btn {
+    flex: 1 1 120px;
   }
 
-  .catalog-card__content {
-    padding: 0.95rem 1.05rem;
+  .catalog-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .food-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
   }
 
   .video-showcase {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.55rem;
   }
 
-  .video-frame--modern .video-frame__media {
-    width: 100%;
-    max-height: 215px;
-  }
-
-  .reel-btn {
-    width: 26px;
-    height: 26px;
-    font-size: 0.7rem;
+  .footer-grid {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

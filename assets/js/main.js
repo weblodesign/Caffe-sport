@@ -10,11 +10,13 @@ const TRANSLATIONS = {
     footer_desc: "Promenada, Vrnjačka Banja • Pet-friendly • Sportske projekcije",
     menu_eyebrow: "Sport Caffe & Restaurant",
     menu_title: "Meni / Ponuda",
-    menu_subtitle: "Filtriraj kategorije menija, a ispod su razdvojene galerija i video snimci.",
-    menu_groups_eyebrow: "Kategorije",
+    menu_subtitle: "Pregledna karta jela i pića, uz galeriju fotografija i video snimke ispod.",
+    menu_lead: "Klikni na stavku da otvoriš uvećanu fotografiju i kratak opis.",
     gallery_eyebrow: "Ponuda na tanjiru",
     gallery_title: "Galerija hrane i pića",
-    filter_all: "Sve",
+    gallery_lead: "Sve fotografije iz kuhinje i šanka na jednom mestu.",
+    video_eyebrow: "Kratki reels",
+    video_lead: "Pogledaj deo atmosfere i specijaliteta u pokretu.",
     filter_sendvici: "Sendviči i salate",
     filter_prilozi: "Prilozi",
     cat_glavna: "Glavna jela",
@@ -63,11 +65,13 @@ const TRANSLATIONS = {
     footer_desc: "Promenade, Vrnjačka Banja • Pet-friendly • Live screenings",
     menu_eyebrow: "Sport Caffe & Restaurant",
     menu_title: "Menu / Offer",
-    menu_subtitle: "Filter menu categories, with the gallery and video sections separated below.",
-    menu_groups_eyebrow: "Categories",
+    menu_subtitle: "Clear food and drink menu, with photo gallery and videos below.",
+    menu_lead: "Click any item to open a larger photo and short description.",
     gallery_eyebrow: "On the plate",
     gallery_title: "Food & drink gallery",
-    filter_all: "All",
+    gallery_lead: "All kitchen and bar photos in one place.",
+    video_eyebrow: "Short reels",
+    video_lead: "Catch a glimpse of the atmosphere and dishes in motion.",
     filter_sendvici: "Sandwiches & salads",
     filter_prilozi: "Sides",
     cat_glavna: "Main courses",
@@ -169,27 +173,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const filterButtons = Array.from(document.querySelectorAll(".category-pill[data-menu-filter]"));
-  const catalogCards = Array.from(document.querySelectorAll(".catalog-card[data-menu-cat]"));
-
-  const applyFilter = (filter) => {
-    const normalized = (filter || "all").trim();
-    filterButtons.forEach((btn) => {
-      const isActive = btn.dataset.menuFilter === normalized;
-      btn.classList.toggle("is-active", isActive);
-      btn.setAttribute("aria-selected", String(isActive));
-    });
-
-    catalogCards.forEach((card) => {
-      const matches = normalized === "all" || card.dataset.menuCat === normalized;
-      card.hidden = !matches;
-    });
-  };
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => applyFilter(btn.dataset.menuFilter));
-  });
-
   const lightbox = document.getElementById("menuLightbox");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxTitle = document.getElementById("lightboxTitle");
@@ -244,5 +227,4 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   applyLanguage(currentLang);
-  applyFilter("all");
 });

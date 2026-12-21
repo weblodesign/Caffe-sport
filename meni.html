@@ -37,25 +37,27 @@
           <button type="button" class="lang-btn" id="btnSr" aria-pressed="true">SR</button>
           <button type="button" class="lang-btn" id="btnEn" aria-pressed="false">EN</button>
         </div>
-        <button class="burger" id="burger" type="button" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">☰</button>
+        <button class="burger" id="burger" type="button" aria-label="Meni" aria-expanded="false" aria-controls="navLinks">
+          <span class="burger__icon" aria-hidden="true">☰</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="food-banner">
+   <section class="food-banner">
       <div class="container">
         <div class="food-banner__card">
           <img
             class="food-banner__img"
             src="slike/pohovana piletina na tortilji debljoj.webp"
-            alt="Sport Caffe &amp; Restaurant baner sa jelom"
+            alt="Sport Caffe &amp; Restaurant baner"
             loading="eager"
           />
           <div class="food-banner__content">
             <span class="eyebrow" data-i18n="menu_eyebrow">Sport Caffe &amp; Restaurant</span>
             <h1 class="site-title" data-i18n="menu_title">Meni / Ponuda</h1>
-            <p data-i18n="menu_subtitle">Pregledna karta jela i pića po kategorijama, uz galeriju fotografija i video snimke ispod.</p>
+            <p data-i18n="menu_subtitle">Pregledna karta jela i pića, uz galeriju fotografija i video snimke ispod.</p>
             <div class="menu-hero__actions">
               <a href="#meni-ponuda" class="btn btn-primary" data-i18n="nav_menu">Meni</a>
               <a href="#galerija-menija" class="btn btn-ghost" data-i18n="nav_gallery">Galerija</a>
@@ -69,41 +71,10 @@
       <div class="container">
         <div class="catalog-head">
           <div>
-            <span class="eyebrow" data-i18n="menu_groups_eyebrow">Kategorije</span>
+            <span class="eyebrow" data-i18n="menu_eyebrow">Sport Caffe &amp; Restaurant</span>
             <h2 class="section-title" data-i18n="nav_menu">Meni</h2>
             <p class="section-lead" data-i18n="menu_lead">Klikni na stavku da otvoriš uvećanu fotografiju i kratak opis.</p>
           </div>
-        </div>
-
-        <div class="category-strip" id="menuCategoryFilters" role="tablist" aria-label="Filter kategorija menija">
-          <button type="button" class="category-pill is-active" role="tab" aria-selected="true" data-menu-filter="all">
-            <span class="category-pill__thumb"><img src="slike/karadjordjeva i pekarski.webp" alt="" loading="eager" /></span>
-            <span class="category-pill__label" data-i18n="filter_all">Sve</span>
-          </button>
-          <button type="button" class="category-pill" role="tab" aria-selected="false" data-menu-filter="glavna">
-            <span class="category-pill__thumb"><img src="slike/belo meso u belom sosu.webp" alt="" loading="lazy" /></span>
-            <span class="category-pill__label" data-i18n="cat_glavna">Glavna jela</span>
-          </button>
-          <button type="button" class="category-pill" role="tab" aria-selected="false" data-menu-filter="rostilj">
-            <span class="category-pill__thumb"><img src="slike/cevapi, kobasice.webp" alt="" loading="lazy" /></span>
-            <span class="category-pill__label" data-i18n="cat_rostilj">Roštilj i doručak</span>
-          </button>
-          <button type="button" class="category-pill" role="tab" aria-selected="false" data-menu-filter="pohovana">
-            <span class="category-pill__thumb"><img src="slike/pohovana piletina i pekarski krompiri.webp" alt="" loading="lazy" /></span>
-            <span class="category-pill__label" data-i18n="cat_pohovana">Pohovana jela</span>
-          </button>
-          <button type="button" class="category-pill" role="tab" aria-selected="false" data-menu-filter="sendvici">
-            <span class="category-pill__thumb"><img src="slike/klub sendvici.webp" alt="" loading="lazy" /></span>
-            <span class="category-pill__label" data-i18n="filter_sendvici">Sendviči i salate</span>
-          </button>
-          <button type="button" class="category-pill" role="tab" aria-selected="false" data-menu-filter="prilozi">
-            <span class="category-pill__thumb"><img src="slike/pekarski krompiri.webp" alt="" loading="lazy" /></span>
-            <span class="category-pill__label" data-i18n="filter_prilozi">Prilozi</span>
-          </button>
-          <button type="button" class="category-pill" role="tab" aria-selected="false" data-menu-filter="pice">
-            <span class="category-pill__thumb"><img src="slike/kafa.webp" alt="" loading="lazy" /></span>
-            <span class="category-pill__label" data-i18n="cat_drinks">Piće</span>
-          </button>
         </div>
 
         <div class="catalog-grid" id="menuPairedList">
